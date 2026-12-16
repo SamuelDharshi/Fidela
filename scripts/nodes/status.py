@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Prints what both nodes and the CKB testnet report right now. Read-only."""
 import json
+import os
 import urllib.request
 
 CKB_RPC = "https://testnet.ckbapp.dev/"
-NODES = {"reporter": "http://127.0.0.1:8227", "fund": "http://127.0.0.1:8237"}
+NODES = {
+    "reporter": os.environ.get("REPORTER_RPC", "http://127.0.0.1:8227"),
+    "fund": os.environ.get("FUND_RPC", "http://127.0.0.1:8237"),
+}
 
 
 def rpc(url, method, params):

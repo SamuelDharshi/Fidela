@@ -1,0 +1,117 @@
+name: fidela
+
+x-service: &service
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+x-node: &node
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+  build: { context: deploy, dockerfile: fnn.Dockerfile }
+  image: fidela-fnn
+  healthcheck:
+    test: ["CMD", "bash", "-c", "</dev/tcp/$${RPC_ADDR%:*}/$${RPC_ADDR#*:}"]
+    interval: 15s
+
+services:
+  # Neither node publishes a port. Their RPC is reachable only on the private "nodes" network.
+  reporter:
+    <<: *node
+    environment:
+      FIBER_SECRET_KEY_PASSWORD: ${REPORTER_KEY_PASSWORD:?run deploy/make-env.sh}
+      RPC_ADDR: 10.88.0.10:8227
+      P2P_PORT: "8228"
+    volumes: [reporter-data:/data]
+    networks: { nodes: { ipv4_address: 10.88.0.10 } }
+
+  fund:
+    <<: *node
+    environment:
+      FIBER_SECRET_KEY_PASSWORD: ${FUND_KEY_PASSWORD:?run deploy/make-env.sh}
+      RPC_ADDR: 10.88.0.11:8237
+      P2P_PORT: "8238"
+    volumes: [fund-data:/data]
+    networks: { nodes: { ipv4_address: 10.88.0.11 } }
+
+  # The only service that talks to the nodes. It takes no incoming connections.
+  worker:
+    <<: *service
+    build: .
+    image: fidela-app
+    init: true
+    command: ["node", "--import", "tsx", "src/worker.ts"]
+    environment:
+      FIDELA_DB: /data/fidela.sqlite
+      REPORTER_RPC: http://10.88.0.10:8227
+      FUND_RPC: http://10.88.0.11:8237
+      FUND_P2P: /ip4/10.88.0.11/tcp/8238
+    volumes: [app-data:/data]
+    networks: [nodes]
+    healthcheck:
+      test: ["CMD", "node", "-e", "const D=require('better-sqlite3');const r=new D(process.env.FIDELA_DB,{readonly:true}).prepare('select checked_at t from health').get();process.exit(r&&Date.now()-r.t<60000?0:1)"]
+      interval: 30s
+
+  # Public web app. It is not on the nodes network, so it cannot reach the nodes at all.
+  web:
+    <<: *service
+    image: fidela-app
+    init: true
+    command: ["node_modules/.bin/next", "start", "-H", "0.0.0.0"]
+    environment:
+      FIDELA_DB: /data/fidela.sqlite
+    volumes: [app-data:/data]
+    networks: [edge]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+
+  caddy:
+    <<: *service
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set the site's domain in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    networks: [edge]
+
+  backup:
+    <<: *service
+    image: fidela-app
+    init: true
+    command: ["node", "--import", "tsx", "scripts/backup.ts"]
+    environment:
+      FIDELA_DB: /data/fidela.sqlite
+      BACKUP_DIR: /backups
+    volumes:
+      - app-data:/data
+      - backups:/backups
+      - reporter-data:/keys/reporter:ro
+      - fund-data:/keys/fund:ro
+    network_mode: none
+
+  # One-off helper: docker compose run --rm tools status.py
+  tools:
+    image: python:3.12-slim
+    profiles: [tools]
+    entrypoint: ["python3", "-B"]
+    working_dir: /scripts
+    environment:
+      REPORTER_RPC: http://10.88.0.10:8227
+      FUND_RPC: http://10.88.0.11:8237
+      FUND_P2P: /ip4/10.88.0.11/tcp/8238
+    volumes: [./scripts/nodes:/scripts:ro]
+    networks: [nodes]
+
+networks:
+  nodes:
+    ipam: { config: [{ subnet: 10.88.0.0/24 }] }
+  edge: {}
+
+volumes:
+  reporter-data:
+  fund-data:
+  app-data:
+  backups:
+  caddy-data:

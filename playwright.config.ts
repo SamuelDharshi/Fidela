@@ -7,7 +7,11 @@ export default defineConfig({
   expect: { timeout: 30_000 },
   workers: 2,
   reporter: "list",
-  use: { baseURL: process.env.APP_URL ?? "http://127.0.0.1:3000" },
+  use: {
+    baseURL: process.env.APP_URL ?? "http://127.0.0.1:3000",
+    // Only for a local Docker test, where Caddy issues its own certificate.
+    ignoreHTTPSErrors: process.env.APP_URL === "https://localhost",
+  },
   projects: [
     { name: "mobile", use: { viewport: { width: 375, height: 740 }, hasTouch: true } },
     { name: "desktop", use: { viewport: { width: 1280, height: 800 } } },

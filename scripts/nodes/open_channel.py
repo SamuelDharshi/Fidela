@@ -4,6 +4,7 @@
 The reporter side funds it. The fund node auto-accepts and adds its own 99 CKB reserve.
 Usage: open_channel.py [--connect-only] [funding_ckb]
 """
+import os
 import sys
 import time
 
@@ -14,7 +15,7 @@ args = [a for a in sys.argv[1:] if a != "--connect-only"]
 funding_ckb = int(args[0]) if args else 1000
 
 fund_pubkey = rpc(FUND, "node_info", [])["pubkey"]
-rpc(REPORTER, "connect_peer", [{"address": "/ip4/127.0.0.1/tcp/8238", "save": True}])
+rpc(REPORTER, "connect_peer", [{"address": os.environ.get("FUND_P2P", "/ip4/127.0.0.1/tcp/8238"), "save": True}])
 
 
 def peers():
