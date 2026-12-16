@@ -1,0 +1,15 @@
+.env
+.env.*
+*.key
+**/ckb/key
+node_modules/
+.next/
+data/
+*.sqlite
+*.sqlite-*
+*.log
+__pycache__/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
