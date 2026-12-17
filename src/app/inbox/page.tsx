@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { api, usePoll } from "@/components/api";
 import type { InboxData } from "@/components/demo";
-import { Button, Card, ckb, CopyButton, Countdown, DemoLabel, Loading, NodeOffline, Notice } from "@/components/ui";
+import { Button, Card, ckb, CopyButton, Countdown, DemoLabel, Loading, NodeOffline, Notice, PageHead } from "@/components/ui";
 import { findKey, keysFor, makeKeys, saveKeys, type StoredKey } from "@/lib/client/keys";
 
 const categories = [
@@ -15,7 +15,7 @@ const categories = [
 ] as const;
 
 type Pending = InboxData["pending"][number];
-const field = "min-h-11 w-full rounded-sm border border-ink bg-white/60 px-3";
+const field = "min-h-11 w-full border border-ink bg-transparent px-3 font-mono";
 
 export default function Inbox() {
   const { data, error, reload } = usePoll<InboxData>("/api/inbox");
@@ -25,11 +25,10 @@ export default function Inbox() {
   if (!data) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   return (
     <>
-      <div className="space-y-1">
+      <PageHead label="(Programme) Inbox" title="Programme inbox">
         {data.isDemo && <DemoLabel />}
-        <h1 className="text-2xl font-bold">Programme inbox</h1>
-        <p className="text-muted">{data.name}</p>
-      </div>
+        <p className="font-mono text-sm">{data.name}</p>
+      </PageHead>
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!data.nodesOnline && <NodeOffline />}
       <div role="tablist" aria-label="Inbox" className="flex border-b border-ink font-mono text-sm font-bold">
@@ -56,7 +55,7 @@ export default function Inbox() {
       <CheckCode inbox={data} />
       <Outcome bond={data.resolved.find((b) => b.id === decided)} />
       <section className="space-y-3" aria-labelledby="pending">
-        <h2 id="pending" className="text-xl font-bold">
+        <h2 id="pending" className="text-3xl font-extrabold tracking-tight">
           Waiting for your decision
         </h2>
         {data.pending.length === 0 && (
@@ -99,8 +98,9 @@ function SignIn({ onDone }: { onDone: () => void }) {
     }
   }
   return (
-    <Card>
-      <h1 className="mb-3 text-2xl font-bold">Programme inbox</h1>
+    <>
+      <PageHead label="(Programme) Sign in" title="Programme inbox" />
+      <Card>
       <form onSubmit={submit} className="space-y-3">
         <label className="block font-semibold" htmlFor="admin">
           Admin key
@@ -116,6 +116,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
         </Link>
       </p>
     </Card>
+    </>
   );
 }
 
@@ -146,7 +147,7 @@ function CheckCode({ inbox }: { inbox: InboxData }) {
   const found = result.bond && (inbox.pending.find((b) => b.id === result.bond!.id) ?? result.bond);
   return (
     <Card>
-      <h2 className="mb-2 text-lg font-bold">Check a receipt code</h2>
+      <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Check a receipt code</h2>
       <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
         <label className="sr-only" htmlFor="code">
           Receipt code from the report
@@ -203,7 +204,7 @@ function BondRow({ bond, inbox, onChange }: { bond: Pending; inbox: InboxData; o
   return (
     <Card>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-lg font-bold">
+        <h3 className="text-2xl font-extrabold tracking-tight">
           Bond #{bond.id} · {ckb(bond.amount)}
         </h3>
         <p className="text-muted">
@@ -231,7 +232,7 @@ function BondRow({ bond, inbox, onChange }: { bond: Pending; inbox: InboxData; o
           <legend className="font-semibold">Why is it junk?</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {categories.map(([value, label]) => (
-              <label key={value} className="flex min-h-11 items-center gap-2 rounded-sm border border-line px-3">
+              <label key={value} className="flex min-h-11 items-center gap-2 border border-ink px-3 has-[:checked]:bg-ink has-[:checked]:text-paper">
                 <input type="radio" name={`category-${bond.id}`} value={value} checked={category === value} onChange={() => setCategory(value)} />
                 {label}
               </label>
@@ -289,7 +290,7 @@ function Settings({ inbox, onChange }: { inbox: InboxData; onChange: () => void 
 
   return (
     <Card className="space-y-3">
-      <h2 className="text-lg font-bold">Your programme</h2>
+      <h2 className="text-2xl font-extrabold tracking-tight">Your programme</h2>
       <p>
         Reporter link: <Link href={`/p/${inbox.slug}`} className="break-all underline">{link}</Link>
       </p>
