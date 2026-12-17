@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fidela">
-  <path fill="#0e0e0e" d="M4 4h56v18H50V14H14v36h36v-8h10v18H4z"/>
-  <path fill="#0e0e0e" d="M24 24h36v16H24z"/>
+  <rect width="64" height="64" rx="8" fill="#1d761c"/>
+  <g fill="#f0f4f0">
+    <rect x="18" y="11" width="11" height="42"/>
+    <rect x="18" y="11" width="29" height="11"/>
+    <rect x="18" y="27" width="23" height="11"/>
+  </g>
 </svg>
