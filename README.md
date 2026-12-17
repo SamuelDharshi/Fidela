@@ -26,11 +26,11 @@
 5. [How the app works, in pictures](#5-how-the-app-works-in-pictures)
 6. [How to use it](#6-how-to-use-it)
 7. [Screens](#7-screens)
-8. [What is real, what is simplified, what you must trust](#8-what-is-real-what-is-simplified-what-you-must-trust)
-9. [Tech and layout](#9-tech-and-layout)
-10. [Run it yourself](#10-run-it-yourself)
-11. [How it was checked](#11-how-it-was-checked)
-12. [Known gaps](#12-known-gaps)
+8. [On-chain evidence, and how we use Nervos CKB and Fiber](#8-on-chain-evidence-and-how-we-use-nervos-ckb-and-fiber)
+9. [What is real, what is simplified, what you must trust](#9-what-is-real-what-is-simplified-what-you-must-trust)
+10. [Tech and layout](#10-tech-and-layout)
+11. [Run it yourself](#11-run-it-yourself)
+12. [How it was checked](#12-how-it-was-checked)
 
 ---
 
@@ -260,7 +260,7 @@ the API and the node (`Hash mismatch`).
                                      |  "Get started"
                                      v
                           +---------------------+
-                          |  /demo              |  guide to all three endings
+                          |  /start             |  guide to all three endings
                           +----+-----------+----+
                                |           |
               reporter side    |           |    programme side
@@ -372,7 +372,106 @@ with its colour, so colour is never the only signal.
 
 ---
 
-## 8. What is real, what is simplified, what you must trust
+## 8. On-chain evidence, and how we use Nervos CKB and Fiber
+
+<p>
+  <img src="public/brands/nervos.png" alt="Nervos" width="56" align="left">
+  Fidela is built on the <strong>Fiber Network</strong> (payment channels) on <strong>Nervos CKB</strong>.
+  Everything below was read from the two running nodes and from the public CKB testnet on 17 December 2026.
+</p>
+<br clear="left">
+
+**Every transaction and address below is real.** Fidela deploys **no smart contract of its own**. The only on-chain
+transaction is the one that opened the payment channel. Each bond is then a *hold payment inside that
+channel*, so it moves off-chain, between the two nodes, and is not a separate on-chain transaction.
+
+### 8.1 The channel, on chain
+
+| What | Value |
+|---|---|
+| Network | CKB testnet (Pudge) |
+| Node software | `fnn` (Fiber Network Node) v0.10.1, two nodes |
+| Channel id | `0xad7c07db21187b32ecb6e28df6929f682a0186ca9e1e31d17579cbde22a3de08` |
+| **Channel opening transaction** | [`0x4047c3e41802db5b75d142ea1f3151481068660c102fa3d161a17692053adad9`](https://pudge.explorer.nervos.org/transaction/0x4047c3e41802db5b75d142ea1f3151481068660c102fa3d161a17692053adad9) (output 0) |
+| Status and block | committed, block **23,408,487** |
+| Funding cell | 1,100 CKB (output 0 of that transaction) |
+| Channel state | `ChannelReady` |
+| Reporter node public key | `0334b61fccb969aabde3c8f527ed0c47398b3d02a374ff8fab5fa44fcdd56956bd` |
+| Fund node public key | `023aa3a31b073f2c32db7d732b49bc0b11a15fa8d45b925144500b213f9d86736e` |
+| Reporter funding address | [`ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqfy8en7scr0x64zmzx2e0fm3qtsh5cf7kq9eefrh`](https://pudge.explorer.nervos.org/address/ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqfy8en7scr0x64zmzx2e0fm3qtsh5cf7kq9eefrh) |
+| Fund funding address | [`ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqg8sh3u2ahue0r4wm49dgdspvs37z5umgq44j5qy`](https://pudge.explorer.nervos.org/address/ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqg8sh3u2ahue0r4wm49dgdspvs37z5umgq44j5qy) |
+
+### 8.2 The on-chain script that holds the channel
+
+The funding cell is locked by Fiber's funding-lock script. It is part of the Fiber network, not ours.
+
+```json
+{
+  "code_hash": "0x6c67887fe201ee0c7853f1682c0b77c0e6214044c156c7558269390a8afa6d7c",
+  "hash_type": "type",
+  "args": "0x9e96a98b0309139f5844925435b8ca5a6becd242"
+}
+```
+
+The transaction loads its scripts through one cell dependency (a dependency group):
+`0xf8de3bb47d055cdf460d93a2a6e1b05f7432f9777c8c474abf4eec1d4aee5d37`, index `0`.
+Both funding addresses use CKB's standard single-key lock
+(`0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8`, type).
+
+To check it yourself, with no tools of ours:
+
+```bash
+curl -s -H "Content-Type: application/json" https://testnet.ckbapp.dev/ \
+  -d '{"id":1,"jsonrpc":"2.0","method":"get_transaction","params":["0x4047c3e41802db5b75d142ea1f3151481068660c102fa3d161a17692053adad9"]}'
+```
+
+### 8.3 The bonds themselves (payments inside the channel)
+
+Each bond has a payment hash. It is shown under **Technical details** on the bond page. The payment
+hashes of runs on testnet are listed in [docs/evidence.md](docs/evidence.md) and
+[docs/evidence-api.md](docs/evidence-api.md), for example a good-faith refund
+(`0x4d68b999bc7f5d506cb32ae90a34fbee1d194fca3997625b2f8511ba6e790757`), a forfeit
+(`0xafad3bf516ebf36dfcfde9d5fe11c17aea7af5112cefda0a72d4394513fbcbe0`) and an automatic refund
+(`0xc3f81c9a76c6693fd99ab0315a687f8f076ee5047e7530820c48cbe53a051a37`).
+
+### 8.4 How we use the resources
+
+| Resource | How Fidela uses it |
+|---|---|
+| **Nervos CKB testnet** | Holds the channel's funding transaction and cell. Faucet test CKB funds the two nodes. `get_cells_capacity` on the public testnet RPC gives the on-chain balances in `scripts/nodes/status.py`. |
+| **Fiber `fnn` v0.10.1** | Two nodes: a *reporter* node that pays the bond and a *fund* node that holds, refunds or settles it. |
+| **Fiber hold invoices** | The bond. The fund node is given only the payment hash, so it cannot take the money until it is told the secret. |
+| **Fiber JSON-RPC** | `node_info`, `list_peers`, `list_channels`, `new_invoice`, `send_payment`, `get_payment`, `get_invoice`, `cancel_invoice`, `settle_invoice`. Only our worker calls them, over a private network. The node ports are never exposed to the internet. |
+
+### 8.5 The code that does it
+
+A bond is a hold invoice. The node receives the hash only (`src/lib/fiber/rpc.ts`):
+
+```ts
+newHoldInvoice(input: { paymentHash: string; amountShannons: bigint; expirySeconds: number; finalExpiryMs: number }) {
+  return this.call("new_invoice", [{
+    payment_hash: input.paymentHash,
+    amount: hex(input.amountShannons),
+    currency: "Fibt",
+    hash_algorithm: "sha256",
+    expiry: hex(input.expirySeconds),
+    final_expiry_delta: hex(input.finalExpiryMs),
+  }], z.object({ invoice_address: z.string() }));
+}
+```
+
+Refunding cancels the invoice. Forfeiting settles it with the programme's secret
+(`src/lib/engine.ts`, the worker reads the node first, then acts):
+
+```ts
+if (invoice?.status === "Open" || invoice?.status === "Received") await nodes.fund.cancelInvoice(hash); // refund
+// ...
+if (invoice?.status === "Received") await nodes.fund.settleInvoice(hash, bond.revealed_secret!);        // forfeit
+```
+
+---
+
+## 9. What is real, what is simplified, what you must trust
 
 **Real**
 
@@ -400,7 +499,7 @@ Full list: [docs/limits.md](docs/limits.md).
 
 ---
 
-## 9. Tech and layout
+## 10. Tech and layout
 
 | Part | Choice |
 |---|---|
@@ -416,7 +515,7 @@ src/app/            screens and the small API (api/ ...)
 src/components/     page pieces (landing, nav, dithered art, inbox parts)
 src/lib/            bond rules, database, engine, Fiber RPC client
 src/worker.ts       the one process that talks to the nodes
-scripts/            node setup, payment proof, demos, backups
+scripts/            node setup, payment proof, API run, backups
 tests/              backend tests and browser tests
 docs/               architecture, limits, setup, deploy, evidence, screenshots
 deploy/  compose.yaml  Dockerfile    the production stack
@@ -426,7 +525,7 @@ Start with [docs/architecture.md](docs/architecture.md).
 
 ---
 
-## 10. Run it yourself
+## 11. Run it yourself
 
 You need Node 22 and the two Fiber nodes running (see [docs/setup.md](docs/setup.md) for the node and
 wallet setup; keys and passwords stay on your machine and are never committed).
@@ -444,7 +543,7 @@ Useful commands:
 npm test             # backend tests
 npm run typecheck    # strict type check
 npm run prove        # the payment scenarios on testnet (needs the nodes)
-npm run api-demo     # all three endings through the API
+npm run api-check    # all three endings through the API
 npm run test:e2e     # browser run of all three endings + accessibility scan
 ```
 
@@ -452,7 +551,7 @@ Production with HTTPS: [docs/deploy.md](docs/deploy.md).
 
 ---
 
-## 11. How it was checked
+## 12. How it was checked
 
 All run on this repository:
 
@@ -461,10 +560,3 @@ All run on this repository:
 * **3 of 3** endings played end to end through the API (`docs/evidence-api.md`) and in a real browser at phone and desktop width, with an accessibility scan (no WCAG 2.1 A/AA violations on the screens scanned) and a check for sideways scrolling.
 * An **offline check** freezes the real fund node and confirms the screens stay honest.
 
----
-
-## 12. Known gaps
-
-* **A held bond was not released early by the node.** The source suggested the fund node drops a held payment about 161 minutes before its limit. A live test locked a bond for 16 hours and, 16.8 hours later, it was still held (invoice `Received`, payment `Inflight`, channel open). So **do not rely on the node releasing a bond by itself.** Fidela's own 48-hour refund (the worker cancelling the invoice) is what returns the money, and that is proven. Details: [docs/limits.md](docs/limits.md).
-* Whether honest reporters will actually post a bond is **untested**.
-* Holding or moving user funds may be regulated. This is testnet only; take legal advice before any mainnet use.
