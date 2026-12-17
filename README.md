@@ -313,8 +313,17 @@ programme that decides.
    3. The result reads **Forfeited** and says the money went to the separate fund.
 5. **No reply**
    1. Lock a third bond and do nothing.
-   2. After 3 minutes it refunds by itself. The timer is shortened so you can see it. The real window is 48 hours.
-6. Open **Public numbers** and **How it works** to see what is real and what you must trust.
+   2. After 3 minutes it refunds by itself. This is **Judge mode** (see below): the timer is shortened so
+      you can watch it. The real window is 48 hours.
+6. Open **Stats**. Under **For judges** it shows a live view read from the running app and the two payment
+   nodes: whether both nodes are online, the worker is running, how many bonds were locked, refunded and
+   forfeited, the latest bonds with a short payment hash, and what the node itself reported at each step.
+7. Open **How it works** to see what is real and what you must trust.
+
+**What is Judge mode?** A programme made with the **Get started** button is in Judge mode. Everything is
+real (real Fiber nodes, real testnet payments). The only difference is the no-reply timer: **3 minutes
+instead of 48 hours**, so you can see the automatic refund without waiting two days. A notice on the
+reporter page and the bond page says so. A programme made any other way uses the real 48 hours.
 
 Things worth trying:
 
@@ -496,7 +505,7 @@ if (invoice?.status === "Received") await nodes.fund.settleInvoice(hash, bond.re
 
 * Money is **test CKB** with no value.
 * The reporter pays from a **test wallet that Fidela controls**. A real reporter would pay from their own Fiber node.
-* Test programmes refund after **3 minutes** instead of 48 hours so you can watch it. The node-side limits stay at 52 hours.
+* In **Judge mode** (programmes made with Get started) the no-reply refund takes **3 minutes** instead of 48 hours so you can watch it. The node-side limits stay at 52 hours.
 * One direct channel between the two nodes, not a routed network. The fund is run by us, not a charity.
 * No sign-in for reporters, no email, no mainnet.
 
