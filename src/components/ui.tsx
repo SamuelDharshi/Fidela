@@ -10,26 +10,27 @@ const buttonStyles = {
 };
 
 export const buttonClass = (kind: keyof typeof buttonStyles = "primary") =>
-  `inline-flex min-h-11 touch-manipulation items-center justify-center rounded-sm px-5 py-2 font-mono text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
+  `inline-flex min-h-11 touch-manipulation items-center justify-center px-5 py-2 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
 
 export function Button({ kind, className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: keyof typeof buttonStyles }) {
   return <button type="button" className={`${buttonClass(kind)} ${className}`} {...props} />;
 }
 
 export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <section className={`rounded-sm border border-ink bg-white/50 p-5 sm:p-6 ${className}`}>{children}</section>
+  <section className={`border border-ink p-5 sm:p-6 ${className}`}>{children}</section>
 );
 
+// A thick bar on the left carries the tone; the words say the same thing, so colour is never the only signal.
 const tones = {
-  info: "border-ink bg-white/50",
-  safe: "border-safe/40 bg-safe-soft text-safe",
-  warn: "border-warn/40 bg-warn-soft text-warn",
-  bad: "border-bad/40 bg-bad-soft text-bad",
+  info: "border-ink border-l-[10px]",
+  safe: "border-ink border-l-[10px] border-l-safe bg-safe-soft text-safe",
+  warn: "border-ink border-l-[10px] border-l-warn bg-warn-soft text-warn",
+  bad: "border-ink border-l-[10px] border-l-bad bg-bad-soft text-bad",
 };
 
 /** Errors are announced to screen readers at once; everything else politely. */
 export const Notice = ({ tone = "info", children }: { tone?: keyof typeof tones; children: ReactNode }) => (
-  <div role={tone === "bad" ? "alert" : "status"} className={`rounded-sm border p-4 ${tones[tone]}`}>
+  <div role={tone === "bad" ? "alert" : "status"} className={`border p-4 ${tones[tone]}`}>
     {children}
   </div>
 );
@@ -42,7 +43,7 @@ export const Loading = ({ label = "Loading…" }: { label?: string }) => (
 );
 
 export const DemoLabel = () => (
-  <span className="inline-block rounded-full border border-warn/40 bg-warn-soft px-3 py-0.5 text-sm font-semibold text-warn">
+  <span className="inline-block border border-ink bg-accent px-2 py-0.5 font-mono text-xs font-bold text-ink">
     Shortened for demo
   </span>
 );
@@ -91,4 +92,17 @@ export function Countdown({ deadlineAt, serverTime }: { deadlineAt: number; serv
   }, [serverTime]);
   const left = deadlineAt - serverTime - elapsed;
   return <span className="font-mono tabular-nums">{left > 0 ? duration(left) : "now"}</span>;
+}
+
+/** The top of an app page: a small mono label on the left, a big title on the right. */
+export function PageHead({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
+  return (
+    <header className="grid gap-4 md:-ml-[19rem] md:grid-cols-[19rem_1fr] md:gap-0">
+      <p className="font-mono text-sm md:pt-3">{label}</p>
+      <div className="space-y-3">
+        <h1 className="text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-7xl">{title}</h1>
+        {children}
+      </div>
+    </header>
+  );
 }
