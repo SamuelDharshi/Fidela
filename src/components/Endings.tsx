@@ -33,7 +33,7 @@ export function Endings() {
       <div className="mb-12 grid gap-8 md:grid-cols-[19rem_1fr]">
         <p className="font-mono text-sm">(02) Three endings</p>
         <Reveal>
-          <h2 id="endings" className="text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
+          <h2 id="endings" className="stretch-title text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
             One bond.
             <br />
             Three ways out.

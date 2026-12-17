@@ -37,10 +37,10 @@ export function DemoBar() {
   }
 
   return (
-    <aside aria-label="Demo guide" className="border-b border-ink bg-accent text-ink">
+    <aside aria-label="Demo guide" className="border-b border-ink bg-ink text-paper">
       <div className="mx-auto flex max-w-[84rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 font-mono text-sm sm:px-7">
         <Link href="/demo" className="font-bold underline">
-          Demo {ENDINGS.length - ENDINGS.filter((e) => !done.has(e.id)).length}/{ENDINGS.length}
+          {ENDINGS.length - ENDINGS.filter((e) => !done.has(e.id)).length}/{ENDINGS.length} endings
         </Link>
         <span aria-live="polite">{step.text}</span>
         {step.href && step.href !== path && (

@@ -95,7 +95,7 @@ export function InUse() {
       <div className="mb-12 grid gap-8 md:grid-cols-[19rem_1fr_20rem]">
         <p className="font-mono text-sm">(04) In use</p>
         <Reveal>
-          <h2 id="in-use" className="text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-7xl">
+          <h2 id="in-use" className="stretch-title text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-7xl">
             One bond,
             <br />
             five screens
@@ -105,7 +105,7 @@ export function InUse() {
       </div>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {cards.map((card, i) => (
-          <li key={card.caption}>
+          <li key={card.caption} className={`drift ${i % 2 ? "drift-slow" : ""}`}>
             <Reveal delay={i * 90}>
               <div className="lift aspect-[3/4] overflow-hidden">{card.body}</div>
               <p className="mt-3 font-mono text-xs">{card.caption}</p>

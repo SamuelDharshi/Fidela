@@ -42,12 +42,6 @@ export const Loading = ({ label = "Loading…" }: { label?: string }) => (
   </p>
 );
 
-export const DemoLabel = () => (
-  <span className="inline-block border border-ink bg-accent px-2 py-0.5 font-mono text-xs font-bold text-ink">
-    Shortened for demo
-  </span>
-);
-
 export const NodeOffline = () => (
   <Notice tone="warn">
     <strong>Payment node unreachable.</strong> What you see is the last status it confirmed. It will update when the node

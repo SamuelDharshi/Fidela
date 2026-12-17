@@ -6,7 +6,8 @@ import type { ReactNode } from "react";
 
 /** The landing page is full width; app pages share its grid, with one content column. */
 export function Frame({ children }: { children: ReactNode }) {
-  const landing = usePathname() === "/";
+  const path = usePathname();
+  const landing = path === "/" || path === "/pitch";
   return (
     <>
       <main id="main" className="w-full flex-1">

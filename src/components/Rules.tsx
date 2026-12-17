@@ -41,7 +41,7 @@ const Heading = ({ n, children }: { n: number; children: string }) => (
 );
 
 const Box = ({ on }: { on: boolean }) => (
-  <span aria-hidden className={`grid size-5 shrink-0 place-items-center border ${on ? "border-accent bg-accent text-paper" : "border-ink bg-paper"}`}>
+  <span aria-hidden className={`grid size-5 shrink-0 place-items-center border ${on ? "border-accent bg-accent text-ink" : "border-ink bg-paper"}`}>
     {on && (
       <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.4">
         <path d="M2 6.5l2.5 2.5L10 3" />
@@ -63,7 +63,7 @@ export function Rules() {
       <div className="mb-12 grid gap-8 md:grid-cols-[19rem_1fr]">
         <p className="font-mono text-sm">(03) Try the rules</p>
         <Reveal>
-          <h2 id="rules" className="text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
+          <h2 id="rules" className="stretch-title text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
             Pick a bond.
             <br />
             Pick an ending.

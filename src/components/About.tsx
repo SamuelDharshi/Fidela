@@ -7,7 +7,7 @@ export function About() {
         <p className="font-mono text-sm">(05) About</p>
         <div>
           <Reveal>
-            <h2 id="about" className="max-w-4xl text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
+            <h2 id="about" className="stretch-title max-w-4xl text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
               A bond you can test with your own hands.
             </h2>
           </Reveal>
