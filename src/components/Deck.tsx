@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Dither } from "./Dither";
 import { Logo } from "./Logo";
 import { StartDemo } from "./StartDemo";
 
@@ -209,7 +210,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
         <Step n={0}>
           <div className="flex items-center gap-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" width={72} height={72} className="rounded-2xl" />
+            <img src="/logo.png" alt="" width={72} height={72} className="rounded-2xl" />
             <Logo className="text-4xl" />
           </div>
         </Step>
@@ -257,12 +258,17 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
           <Title>Lock. Report. Decide.</Title>
         </Step>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            ["01 Lock", "The reporter locks the bond and gets a receipt code."],
-            ["02 Report", "The code goes in the programme's own private report. Fidela never sees the bug."],
-            ["03 Decide", "Good faith refunds. Junk forfeits. Silence refunds."],
-          ].map(([name, text], i) => (
-            <Step key={name} n={i + 1} className="border-t-2 border-white pt-4">
+          {(
+            [
+              ["01 Lock", "The reporter locks the bond and gets a receipt code.", "rings"],
+              ["02 Report", "The code goes in the programme's own private report. Fidela never sees the bug.", "bits"],
+              ["03 Decide", "Good faith refunds. Junk forfeits. Silence refunds.", "waves"],
+            ] as const
+          ).map(([name, text, art], i) => (
+            <Step key={name} n={i + 1} className="border border-white/30 p-4">
+              <div className="mb-4 h-32 overflow-hidden rounded-[3px] bg-black/40">
+                <Dither variant={art} />
+              </div>
               <p className="font-mono text-sm">{name}</p>
               <p className="mt-2 text-xl">{text}</p>
             </Step>
@@ -426,8 +432,14 @@ export function Deck() {
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${slides.length}: ${slide.label}`}
-        className={`deck-slide ${dir === 1 ? "deck-from-right" : "deck-from-left"} flex flex-1 flex-col justify-center overflow-y-auto px-4 py-10 sm:px-10 ${slide.green ? "bg-forest text-white" : ""}`}
+        className={`deck-slide ${dir === 1 ? "deck-from-right" : "deck-from-left"} relative isolate flex flex-1 flex-col justify-center overflow-y-auto px-4 py-10 sm:px-10 ${slide.green ? "bg-forest text-white" : ""}`}
       >
+        {/* The same green dotted art as the landing page, fading in from the right. Decorative. */}
+        {!["Architecture", "What we ran", "Why Fiber"].includes(slide.label) && (
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[55%] opacity-60 [mask-image:linear-gradient(90deg,transparent,black_55%)]">
+            <Dither variant={(["smoke", "waves", "rings", "bits"] as const)[index % 4]!} tone="light" />
+          </div>
+        )}
         <div className="mx-auto w-full max-w-[84rem]">
           <p className="mb-6 font-mono text-xs tracking-[0.14em] uppercase">
             ({String(index + 1).padStart(2, "0")}) {slide.label}

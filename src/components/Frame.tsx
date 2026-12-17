@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
 export function Frame({ children }: { children: ReactNode }) {
   const path = usePathname();
   const landing = path === "/" || path === "/pitch";
+  // The pitch is a full-screen deck: no footer under it.
+  const deck = path === "/pitch";
   return (
     <>
       <main id="main" className="w-full flex-1">
@@ -15,6 +17,7 @@ export function Frame({ children }: { children: ReactNode }) {
           <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-7 md:py-16">{children}</div>
         )}
       </main>
+      {!deck && (
       <footer className="border-t border-line bg-dark text-dark-ink">
         <div className="mx-auto flex max-w-[84rem] flex-wrap items-center justify-between gap-3 px-4 py-5 font-mono text-sm sm:px-7">
           <span>Fidela</span>
@@ -34,6 +37,7 @@ export function Frame({ children }: { children: ReactNode }) {
           </text>
         </svg>
       </footer>
+      )}
     </>
   );
 }
