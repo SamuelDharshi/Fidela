@@ -135,7 +135,7 @@ export function whyNotAccepting(db: Db, programme: Programme, now = Date.now()) 
   // Bonds not yet on the node are not in its balance, so subtract them here.
   const notYetHeld = one("SELECT COALESCE(SUM(amount), 0) n FROM bonds WHERE state IN ('CREATED','LOCKING')");
   if (health.spendable - notYetHeld - programme.bond_amount < config.minSpendable) {
-    return { status: 503, message: "The demo wallet is running low, so new bonds are paused." };
+    return { status: 503, message: "The test wallet is running low, so new bonds are paused." };
   }
   return null;
 }

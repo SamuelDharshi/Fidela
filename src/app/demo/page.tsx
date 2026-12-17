@@ -21,20 +21,20 @@ export default function DemoPage() {
   if (!demo || error?.status === 401 || (data && data.slug !== demo.slug)) {
     return (
       <>
-        <PageHead label="(Demo) Start" title="Try the demo">
+        <PageHead label="// Start" title="Get started">
           <p className="text-xl">You&apos;ll play both the reporter and the programme.</p>
         </PageHead>
-        <StartDemo label="Start a demo" />
+        <StartDemo label="Get started" />
       </>
     );
   }
   const done = data ? doneEndings(data) : new Set<string>();
   return (
     <>
-      <PageHead label="(Demo) Ready" title="Your demo programme is ready">
+      <PageHead label="// Ready" title="Your programme is ready">
         <p className="max-w-2xl text-xl">
           You play both sides: the <strong>reporter</strong> who locks a bond, and the <strong>programme</strong> that
-          decides. The keys for your demo stay in this browser.
+          decides. The keys for your programme stay in this browser.
         </p>
       </PageHead>
       {error && <Notice tone="bad">{error.message}</Notice>}
@@ -58,7 +58,7 @@ export default function DemoPage() {
           Open the programme inbox
         </Link>
         <button type="button" className="min-h-11 underline" onClick={() => writeDemo(null)}>
-          End demo
+          Start over
         </button>
       </div>
     </>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { startDemo } from "./demo";
 import { Button, Notice } from "./ui";
 
-export function StartDemo({ label = "Try the demo", kind }: { label?: string; kind?: "primary" | "light" }) {
+export function StartDemo({ label = "Get started", kind }: { label?: string; kind?: "primary" | "light" }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
