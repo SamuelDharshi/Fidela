@@ -15,11 +15,12 @@ const categories = [
 ] as const;
 
 type Pending = InboxData["pending"][number];
-const field = "min-h-11 w-full rounded-lg border border-ink/40 bg-white px-3";
+const field = "min-h-11 w-full rounded-sm border border-ink bg-white/60 px-3";
 
 export default function Inbox() {
   const { data, error, reload } = usePoll<InboxData>("/api/inbox");
   const [decided, setDecided] = useState<number>();
+  const [tab, setTab] = useState<"decide" | "programme">("decide");
   if (error?.status === 401) return <SignIn onDone={reload} />;
   if (!data) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   return (
@@ -31,6 +32,27 @@ export default function Inbox() {
       </div>
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!data.nodesOnline && <NodeOffline />}
+      <div role="tablist" aria-label="Inbox" className="flex border-b border-ink font-mono text-sm font-bold">
+        {(
+          [
+            ["decide", `Decide (${data.pending.length})`],
+            ["programme", "Your programme"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            onClick={() => setTab(id)}
+            className={`min-h-11 px-4 ${tab === id ? "bg-ink text-paper" : "hover:bg-ink/10"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {tab === "decide" ? (
+        <div role="tabpanel" className="space-y-6">
       <CheckCode inbox={data} />
       <Outcome bond={data.resolved.find((b) => b.id === decided)} />
       <section className="space-y-3" aria-labelledby="pending">
@@ -54,7 +76,12 @@ export default function Inbox() {
           />
         ))}
       </section>
-      <Settings inbox={data} onChange={reload} />
+        </div>
+      ) : (
+        <div role="tabpanel">
+          <Settings inbox={data} onChange={reload} />
+        </div>
+      )}
     </>
   );
 }
@@ -204,7 +231,7 @@ function BondRow({ bond, inbox, onChange }: { bond: Pending; inbox: InboxData; o
           <legend className="font-semibold">Why is it junk?</legend>
           <div className="grid gap-2 sm:grid-cols-2">
             {categories.map(([value, label]) => (
-              <label key={value} className="flex min-h-11 items-center gap-2 rounded-lg border border-line px-3">
+              <label key={value} className="flex min-h-11 items-center gap-2 rounded-sm border border-line px-3">
                 <input type="radio" name={`category-${bond.id}`} value={value} checked={category === value} onChange={() => setCategory(value)} />
                 {label}
               </label>
