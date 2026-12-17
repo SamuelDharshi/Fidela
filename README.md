@@ -8,11 +8,11 @@
 
 <p align="center">
   A small, refundable bond for bug bounty reports, built on the Fiber Network on Nervos CKB.<br>
-  <sub>Testnet only. Test money has no value.</sub>
+  <sub>Built on test money. It has no value.</sub>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/desktop-01-home.png" alt="The Fidela landing page: big heading 'Be honest. Get it back.' with an animated dotted texture" width="900">
+  <img src="docs/screenshots/desktop-01-hero.png" alt="The Fidela landing page: black page, big heading 'Honesty pays back' over an animated green dotted texture" width="900">
 </p>
 
 ---
@@ -257,7 +257,7 @@ the API and the node (`Hash mismatch`).
                           |  Landing  ( / )     |
                           |  idea, rules        |
                           +----------+----------+
-                                     |  "Try the demo"
+                                     |  "Get started"
                                      v
                           +---------------------+
                           |  /demo              |  guide to all three endings
@@ -289,14 +289,14 @@ the API and the node (`Hash mismatch`).
 You need no account, wallet or money. You play **both sides**: the reporter who locks a bond and the
 programme that decides.
 
-1. Open the site and click **Try the demo**. This makes a programme for you. Its secret keys stay in
-   your browser.
-2. Follow the guide bar at the top. It always shows the next step.
+1. Open the site and click **Get started**. This makes a programme for you. Its secret keys stay in
+   your browser. The next page lists the three endings to try.
+2. Move between the reporter page and the **Inbox** with the links on that page and the header.
 3. **Good faith**
    1. Open the reporter page and click **Lock bond**.
    2. Wait for **"Locked, not spent"** and copy the **receipt code**.
    3. Open **Inbox**, paste the code, click **Check**, then click **Good faith**.
-   4. Click **See the result**. The bond reads **Refunded**.
+   4. Open the bond page again (the link at the top of the reporter page flow). The bond reads **Refunded**.
 4. **Junk**
    1. Lock a second bond and copy its code.
    2. In the inbox click **Junk…**, pick a reason, then **Confirm junk**.
@@ -341,13 +341,34 @@ a bond can only be refunded, not forfeited.
 
 ## 7. Screens
 
-| Reporter page | Bond locked | Programme inbox |
-|---|---|---|
-| <img src="docs/screenshots/desktop-03-reporter-page.png" alt="Reporter page with the test wallet panel and Lock bond button" width="300"> | <img src="docs/screenshots/desktop-04-bond-locked.png" alt="Bond page: Locked, not spent, with the receipt code" width="300"> | <img src="docs/screenshots/desktop-05-inbox.png" alt="Programme inbox: check a receipt code and decide" width="300"> |
+The whole interface is black with white text and green accents. Every status pairs a word and an icon
+with its colour, so colour is never the only signal.
 
-| Refunded | Forfeited | On a phone |
+**Landing page** (scrolls: progress bar, sections that rise in, text that lights up word by word)
+
+<img src="docs/screenshots/desktop-02-landing-full.png" alt="The full landing page: hero, how it works, manifesto, three endings, rules calculator, in use, about" width="900">
+
+| Your programme is ready | Reporter page | Bond locked |
 |---|---|---|
-| <img src="docs/screenshots/desktop-06-refunded.png" alt="Bond page showing Refunded" width="300"> | <img src="docs/screenshots/desktop-08-forfeited.png" alt="Bond page showing Forfeited" width="300"> | <img src="docs/screenshots/mobile-04-bond-locked.png" alt="Bond page on a phone" width="140"> |
+| <img src="docs/screenshots/desktop-03-ready.png" alt="Programme ready: the three endings to try" width="300"> | <img src="docs/screenshots/desktop-04-reporter-page.png" alt="Reporter page: the bond amount, the rules, the test wallet and Lock bond" width="300"> | <img src="docs/screenshots/desktop-05-bond-locked.png" alt="Bond status: a steady green ring, Locked not spent, and the receipt code" width="300"> |
+
+| Inbox: check a code | Mark as junk | Refunded |
+|---|---|---|
+| <img src="docs/screenshots/desktop-06-inbox.png" alt="Programme inbox table: receipt, amount, time left, status, action" width="300"> | <img src="docs/screenshots/desktop-07-junk-confirm.png" alt="Junk: pick a reason and confirm" width="300"> | <img src="docs/screenshots/desktop-08-refunded.png" alt="Bond status: the ring opens and the dots flow back" width="300"> |
+
+| Forfeited | Public numbers | How it works |
+|---|---|---|
+| <img src="docs/screenshots/desktop-09-forfeited.png" alt="Bond status: the ring breaks apart in red" width="300"> | <img src="docs/screenshots/desktop-10-stats.png" alt="Public stats: not enough data yet" width="300"> | <img src="docs/screenshots/desktop-11-how-it-works.png" alt="How it works: what is real and what you must trust" width="300"> |
+
+**Pitch deck** (`/pitch`, animated slides, arrow keys to move)
+
+<img src="docs/screenshots/desktop-12-pitch-architecture.png" alt="Pitch slide: One worker moves the money, with the architecture drawn as boxes and lines" width="900">
+
+**On a phone**
+
+| Home | Reporter page | Bond locked | Inbox |
+|---|---|---|---|
+| <img src="docs/screenshots/mobile-01-hero.png" alt="Home on a phone" width="140"> | <img src="docs/screenshots/mobile-02-reporter-page.png" alt="Reporter page on a phone" width="140"> | <img src="docs/screenshots/mobile-03-bond-locked.png" alt="Bond page on a phone" width="140"> | <img src="docs/screenshots/mobile-04-inbox.png" alt="Inbox on a phone" width="140"> |
 
 ---
 

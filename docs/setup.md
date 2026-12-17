@@ -82,10 +82,10 @@ npm run create-programme -- "Name"   # a real 48-hour programme
 
 ## Screens (Phase 3)
 
-Open http://127.0.0.1:3000 with the app and worker running, then "Try the demo".
+Open http://127.0.0.1:3000 with the app and worker running, then "Get started".
 
 ```powershell
 npx playwright install chromium   # once
-npm run test:e2e                  # all three endings, phone and desktop, about 4 minutes, writes docs/screenshots
+npm run test:e2e                  # all three endings, phone and desktop, about 4 minutes, writes screenshots to test-results/screens
 npm run check:offline             # freezes the fund node briefly and checks the screens stay honest
 ```
