@@ -2,6 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { usePoll } from "@/components/api";
+import { JudgePanel } from "@/components/JudgePanel";
 import { Card, Loading, Notice, PageHead, programmeName } from "@/components/ui";
 
 type Stats = { name: string } & (
@@ -39,6 +40,7 @@ export default function StatsPage() {
         </dl>
       )}
       <p className="text-muted">A high forfeit rate can mean a programme marks honest reports as junk.</p>
+      <JudgePanel />
     </>
   );
 }

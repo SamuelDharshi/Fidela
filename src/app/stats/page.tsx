@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { readDemo } from "@/components/demo";
+import { JudgePanel } from "@/components/JudgePanel";
 import { StartDemo } from "@/components/StartDemo";
 import { Loading, PageHead } from "@/components/ui";
 
@@ -25,6 +26,7 @@ export default function StatsIndex() {
       <Link href="/how-it-works" className="underline">
         How it works
       </Link>
+      <JudgePanel />
     </>
   );
 }
