@@ -17,6 +17,8 @@ export const GET = (_request: Request, context: { params: Promise<{ slug: string
       windowSeconds: programme.window_seconds,
       isDemo: programme.is_demo === 1,
       nodesOnline: getHealth(db).online,
+      // Spendable balance of the paying wallet, as last read from the payment node by the worker.
+      walletBalance: getHealth(db).spendable,
       unavailable: whyNotAccepting(db, programme)?.message ?? null,
     });
   });

@@ -26,7 +26,7 @@ const sections: [string, string[]][] = [
       "Test money only. It has no value.",
       "The reporter pays from a demo wallet that Fidela controls, not from their own wallet.",
       "The two nodes are both run by us, joined directly, and funded from the reporter side.",
-      "Demo programmes refund after 3 minutes instead of 48 hours.",
+      "Test programmes refund after 3 minutes instead of 48 hours.",
     ],
   ],
   [

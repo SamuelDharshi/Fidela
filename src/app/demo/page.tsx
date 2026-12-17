@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePoll } from "@/components/api";
 import { type Demo, doneEndings, ENDINGS, type InboxData, readDemo, writeDemo } from "@/components/demo";
 import { StartDemo } from "@/components/StartDemo";
-import { buttonClass, Card, DemoLabel, Loading, Notice, PageHead } from "@/components/ui";
+import { buttonClass, Card, Loading, Notice, PageHead } from "@/components/ui";
 
 export default function DemoPage() {
   const [demo, setDemo] = useState<Demo | null | undefined>(undefined);
@@ -32,7 +32,6 @@ export default function DemoPage() {
   return (
     <>
       <PageHead label="(Demo) Ready" title="Your demo programme is ready">
-        <DemoLabel />
         <p className="max-w-2xl text-xl">
           You play both sides: the <strong>reporter</strong> who locks a bond, and the <strong>programme</strong> that
           decides. The keys for your demo stay in this browser.

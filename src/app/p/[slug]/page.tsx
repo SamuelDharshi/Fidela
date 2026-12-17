@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, usePoll } from "@/components/api";
 import { readDemo, writeDemo } from "@/components/demo";
-import { Button, Card, ckb, DemoLabel, duration, Loading, Notice, PageHead } from "@/components/ui";
+import { Button, Card, ckb, duration, Loading, Notice, PageHead } from "@/components/ui";
 
 interface Page {
   name: string;
@@ -13,6 +13,7 @@ interface Page {
   windowSeconds: number;
   isDemo: boolean;
   nodesOnline: boolean;
+  walletBalance: number;
   unavailable: string | null;
 }
 
@@ -43,7 +44,6 @@ export default function ReporterPage() {
   return (
     <>
       <PageHead label="(Reporter) Bond" title={ckb(data.bondAmount)}>
-        {data.isDemo && <DemoLabel />}
         <p className="font-mono text-sm">{data.name} asks first-time reporters for a refundable bond</p>
         <p className="text-xl">Locked, not spent. You pay no fee.</p>
       </PageHead>
@@ -61,7 +61,29 @@ export default function ReporterPage() {
           </Link>
         </p>
       </Card>
-      <Notice tone="warn">Demo wallet: Fidela controls these test funds.</Notice>
+      <section aria-labelledby="wallet" className="border border-ink">
+        <div className="flex items-center justify-between border-b border-ink px-5 py-3">
+          <h2 id="wallet" className="font-mono text-sm font-bold">
+            Test wallet
+          </h2>
+          <span className="font-mono text-xs">{data.nodesOnline ? "Connected to the payment node" : "Payment node unreachable"}</span>
+        </div>
+        <dl className="grid divide-ink font-mono sm:grid-cols-3 sm:divide-x">
+          <div className="p-5">
+            <dt className="text-xs">Balance</dt>
+            <dd className="text-2xl font-extrabold tabular-nums">{data.nodesOnline ? ckb(data.walletBalance) : "Unknown"}</dd>
+          </div>
+          <div className="p-5">
+            <dt className="text-xs">This bond</dt>
+            <dd className="text-2xl font-extrabold tabular-nums">- {ckb(data.bondAmount)}</dd>
+          </div>
+          <div className="p-5">
+            <dt className="text-xs">Locked, not spent</dt>
+            <dd className="text-2xl font-extrabold tabular-nums">{data.nodesOnline ? ckb(Math.max(0, data.walletBalance - data.bondAmount)) : "Unknown"}</dd>
+          </div>
+        </dl>
+        <p className="border-t border-ink px-5 py-3 text-sm">Test money only.</p>
+      </section>
       {data.unavailable && <Notice tone="warn">{data.unavailable}</Notice>}
       {failure && failure !== data.unavailable && <Notice tone="bad">{failure}</Notice>}
       <Button className="w-full sm:w-auto" disabled={busy || data.unavailable !== null} onClick={lock}>

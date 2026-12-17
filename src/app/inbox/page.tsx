@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { api, usePoll } from "@/components/api";
 import type { InboxData } from "@/components/demo";
-import { Button, Card, ckb, CopyButton, Countdown, DemoLabel, Loading, NodeOffline, Notice, PageHead } from "@/components/ui";
+import { Button, Card, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice, PageHead } from "@/components/ui";
 import { findKey, keysFor, makeKeys, saveKeys, type StoredKey } from "@/lib/client/keys";
 
 const categories = [
@@ -26,7 +26,6 @@ export default function Inbox() {
   return (
     <>
       <PageHead label="(Programme) Inbox" title="Programme inbox">
-        {data.isDemo && <DemoLabel />}
         <p className="font-mono text-sm">{data.name}</p>
       </PageHead>
       {error && <Notice tone="bad">{error.message}</Notice>}

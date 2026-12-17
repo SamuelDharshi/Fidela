@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect } from "react";
 import { usePoll } from "@/components/api";
 import { readDemo, writeDemo } from "@/components/demo";
-import { buttonClass, Card, ckb, CopyButton, Countdown, DemoLabel, Loading, NodeOffline, Notice } from "@/components/ui";
+import { buttonClass, Card, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice } from "@/components/ui";
 
 interface Bond {
   programme: { name: string; slug: string; isDemo: boolean };
@@ -63,7 +63,6 @@ export default function BondPage() {
 
   return (
     <>
-      {bond.programme.isDemo && <DemoLabel />}
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!bond.nodesOnline && <NodeOffline />}
       <Notice tone={status.tone}>

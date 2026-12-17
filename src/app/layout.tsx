@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="sr-only focus:not-sr-only focus:p-3">
           Skip to content
         </a>
+        <div aria-hidden className="scroll-progress" />
         <Nav />
         <DemoBar />
         <Frame>{children}</Frame>
