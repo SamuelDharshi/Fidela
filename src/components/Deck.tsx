@@ -7,11 +7,14 @@ import { Logo } from "./Logo";
 import { StartDemo } from "./StartDemo";
 
 /** Content that fades up one after another when its slide appears. `n` is its place in the order. */
-const Step = ({ n, className = "", children }: { n: number; className?: string; children: ReactNode }) => (
-  <div className={`step ${className}`} style={{ "--i": n } as React.CSSProperties}>
-    {children}
-  </div>
-);
+const Step = ({ n, className = "", li = false, children }: { n: number; className?: string; li?: boolean; children: ReactNode }) => {
+  const Tag = li ? "li" : "div";
+  return (
+    <Tag className={`step ${className}`} style={{ "--i": n } as React.CSSProperties}>
+      {children}
+    </Tag>
+  );
+};
 
 const Title = ({ children }: { children: ReactNode }) => (
   <h2 className="max-w-5xl text-4xl leading-[0.98] font-extrabold tracking-[-0.04em] sm:text-6xl md:text-8xl">{children}</h2>
@@ -114,7 +117,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             ["Junk", "A reason is given. The bond goes to a separate fund, never to the programme."],
             ["No reply", "Refunded automatically after 48 hours."],
           ].map(([head, text], i) => (
-            <Step key={head} n={i + 4} className="border-l-4 border-white pl-4">
+            <Step li key={head} n={i + 4} className="border-l-4 border-white pl-4">
               <span className="block font-bold">{head}</span>
               {text}
             </Step>
@@ -193,7 +196,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             ["Junk", "To a separate fund. Never the programme."],
             ["No reply", "Refunded automatically after 48 hours."],
           ].map(([name, text], i) => (
-            <Step key={name} n={i + 2} className="border border-line p-5">
+            <Step li key={name} n={i + 2} className="border border-line p-5">
               <p className="text-3xl font-extrabold">{name}</p>
               <p className="mt-2 text-muted">{text}</p>
             </Step>
@@ -241,7 +244,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             "The programme chooses: good faith is refunded, junk goes to a separate fund, silence refunds on its own.",
             "Built on the Fiber Network on Nervos CKB. Every status comes from the payment network.",
           ].map((line, i) => (
-            <Step key={line} n={i + 1} className="border-l-4 border-white pl-4">
+            <Step li key={line} n={i + 1} className="border-l-4 border-white pl-4">
               {line}
             </Step>
           ))}
@@ -265,7 +268,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
               ["03 Decide", "Good faith refunds. Junk forfeits. Silence refunds.", "waves"],
             ] as const
           ).map(([name, text, art], i) => (
-            <Step key={name} n={i + 1} className="border border-white/30 p-4">
+            <Step li key={name} n={i + 1} className="border border-white/30 p-4">
               <div className="mb-4 h-32 overflow-hidden rounded-[3px] bg-black/40">
                 <Dither variant={art} />
               </div>
@@ -326,7 +329,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             ["19", "tests of the bond rules"],
             ["3", "endings played end to end, phone and desktop, with an accessibility scan"],
           ].map(([figure, text], i) => (
-            <Step key={figure} n={i + 1} className="border-t border-line pt-4">
+            <Step li key={figure} n={i + 1} className="border-t border-line pt-4">
               <p className="font-mono text-6xl font-extrabold text-teal md:text-7xl">{figure}</p>
               <p className="mt-3 text-lg">{text}</p>
             </Step>
@@ -348,7 +351,7 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             "A 16-hour hold was still held at 18 hours. We could not find out why from the node.",
             "Our proposal: one hold object, one enforced deadline, push events. Details in FEEDBACK.md.",
           ].map((line, i) => (
-            <Step key={line} n={i + 1} className="border-l-4 border-teal pl-4">
+            <Step li key={line} n={i + 1} className="border-l-4 border-teal pl-4">
               {line}
             </Step>
           ))}
@@ -432,6 +435,7 @@ export function Deck() {
         role="group"
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${slides.length}: ${slide.label}`}
+        tabIndex={0}
         className={`deck-slide ${dir === 1 ? "deck-from-right" : "deck-from-left"} relative isolate flex flex-1 flex-col justify-center overflow-y-auto px-4 py-10 sm:px-10 ${slide.green ? "bg-forest text-white" : ""}`}
       >
         {/* The same green dotted art as the landing page, fading in from the right. Decorative. */}

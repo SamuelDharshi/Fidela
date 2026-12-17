@@ -67,8 +67,10 @@ export function JudgePanel() {
         {tiles.map(([label, value, note]) => (
           <div key={label} className="border border-line-strong bg-surface p-4">
             <dt className="text-sm text-muted">{label}</dt>
-            <dd className="font-mono text-5xl font-extrabold tabular-nums">{value}</dd>
-            <p className="mt-1 text-xs text-muted">{note}</p>
+            <dd>
+              <span className="block font-mono text-5xl font-extrabold tabular-nums">{value}</span>
+              <span className="mt-1 block text-xs text-muted">{note}</span>
+            </dd>
           </div>
         ))}
       </dl>
@@ -79,7 +81,7 @@ export function JudgePanel() {
 
       <div className="space-y-3">
         <h3 className="text-xl font-bold">Latest bonds</h3>
-        <div className="overflow-x-auto border border-line-strong">
+        <div className="overflow-x-auto border border-line-strong" tabIndex={0} role="region" aria-label="Latest bonds">
           <table className="w-full min-w-[34rem] text-left font-mono text-sm">
             <thead className="bg-bg-2 text-xs tracking-[0.12em] text-muted uppercase">
               <tr>
