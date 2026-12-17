@@ -1,6 +1,8 @@
 import { Band } from "@/components/Band";
 import { Block } from "@/components/Block";
+import { Rules } from "@/components/Rules";
 import { StartDemo } from "@/components/StartDemo";
+import { Wordmark } from "@/components/Wordmark";
 
 const icon = { width: 40, height: 40, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6 };
 
@@ -53,44 +55,39 @@ export default function Home() {
             aria-hidden
             className="h-3 border-b border-ink bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_1px,transparent_1px_64px)]"
           />
-          <svg aria-hidden viewBox="0 0 1000 280" className="block w-full">
-            <text
-              x="0"
-              y="268"
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-              className="fill-ink font-title font-extrabold"
-              style={{ fontSize: 350 }}
-            >
-              FIDELA
-            </text>
-          </svg>
+          <Wordmark />
         </div>
       </section>
 
       <Band />
-      <Block />
 
       <section aria-labelledby="steps" className="mx-auto max-w-6xl px-4 py-24">
-        <p className="mb-3 font-mono text-sm">(02) How it works</p>
-        <h2 id="steps" className="mb-12 text-5xl font-extrabold tracking-tight md:text-7xl">
-          Junk costs. Honesty doesn&apos;t.
-        </h2>
-        <ol className="grid gap-6 md:grid-cols-3">
-          {steps.map((step, i) => (
-            <li key={step.title} className="rise">
-              <div className="lift flex h-full flex-col gap-4 rounded-sm border border-ink bg-paper p-6">
-                <div className="flex items-start justify-between">
-                  <span className="bg-accent p-2">{step.icon}</span>
-                  <span className="font-mono text-sm">0{i + 1}</span>
-                </div>
-                <h3 className="text-3xl font-bold">{step.title}</h3>
-                <p className="text-muted">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="grid gap-10 md:grid-cols-[14rem_1fr]">
+          <p className="font-mono text-sm">(01) How it works</p>
+          <div>
+            <h2 id="steps" className="mb-12 text-5xl font-extrabold tracking-tight md:text-7xl">
+              Junk costs. Honesty doesn&apos;t.
+            </h2>
+            <ol className="grid gap-6 md:grid-cols-3">
+              {steps.map((step, i) => (
+                <li key={step.title} className="rise">
+                  <div className="lift flex h-full flex-col gap-4 rounded-sm border border-ink bg-paper p-6">
+                    <div className="flex items-start justify-between">
+                      <span className="bg-accent p-2">{step.icon}</span>
+                      <span className="font-mono text-sm">0{i + 1}</span>
+                    </div>
+                    <h3 className="text-3xl font-bold">{step.title}</h3>
+                    <p className="text-muted">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
+
+      <Block />
+      <Rules />
     </>
   );
 }
