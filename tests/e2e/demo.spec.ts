@@ -3,6 +3,8 @@ import { expect, type Page, test } from "@playwright/test";
 
 /** Screenshot, plus: no WCAG A/AA violations and no sideways scrolling. */
 async function checkScreen(page: Page, name: string) {
+  // Let the fade-in animations finish, or contrast is measured on half-faded text.
+  await page.waitForTimeout(1200);
   const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect.soft(violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -28,7 +30,7 @@ async function findInInbox(page: Page, code: string) {
 test("a judge can see all three endings alone", async ({ page }) => {
   await page.goto("/");
   await checkScreen(page, "01-home");
-  await page.getByRole("button", { name: "Get started" }).click();
+  await page.getByRole("button", { name: "Get started" }).first().click();
   await expect(page.getByRole("heading", { name: "Your programme is ready" })).toBeVisible();
   await checkScreen(page, "02-demo-guide");
 
