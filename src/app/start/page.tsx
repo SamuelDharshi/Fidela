@@ -31,7 +31,7 @@ export default function DemoPage() {
   const done = data ? doneEndings(data) : new Set<string>();
   return (
     <>
-      <PageHead label="// Ready" title="Your programme is ready">
+      <PageHead label="// Judge mode" title="Your programme is ready">
         <p className="max-w-2xl text-xl">
           You play both sides: the <strong>reporter</strong> who locks a bond, and the <strong>programme</strong> that
           decides. The keys for your programme stay in this browser.

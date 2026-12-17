@@ -124,5 +124,5 @@ export function PageHead({ label, title, children }: { label: string; title: str
   );
 }
 
-/** Programmes made before the rename were called "Demo programme". Show the current name. */
-export const programmeName = (name: string) => name.replace(/^demo programme$/i, "Example programme");
+/** Programmes made with Get started are in judge mode. Older names are shown the same way. */
+export const programmeName = (name: string) => name.replace(/^(demo|example) programme$/i, "Judge mode programme");

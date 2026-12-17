@@ -95,6 +95,7 @@ export default function BondPage() {
     <div className="mx-auto max-w-xl space-y-6">
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!bond.nodesOnline && <NodeOffline />}
+      {bond.programme.isDemo && !bond.state.startsWith("REFUND") && <Notice>Judge mode: the automatic refund runs on a 3 minute timer instead of 48 hours.</Notice>}
 
       <section aria-label="Bond status" className="fade-up overflow-hidden rounded-[3px] bg-dark text-dark-ink">
         <div className="flex items-center justify-between px-5 pt-5">

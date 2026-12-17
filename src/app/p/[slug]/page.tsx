@@ -49,6 +49,7 @@ export default function ReporterPage() {
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
+      {data.isDemo && <Notice>Judge mode: this programme was made with Get started, so the automatic refund takes 3 minutes instead of 48 hours and you can watch it happen. Everything else is real.</Notice>}
       <header className="fade-up space-y-2">
         <p className="label">{`// ${programmeName(data.name)} asks for a refundable bond`}</p>
         <h1 className="font-mono text-[56px] leading-none font-bold tracking-[-0.03em] md:text-[88px]">{ckb(data.bondAmount)}</h1>

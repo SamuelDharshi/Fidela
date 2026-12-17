@@ -8,6 +8,6 @@ export const POST = (request: Request) =>
   handle(async () => {
     await body(request, z.object({}).strict());
     rateLimit(request, "demo", 10, 60 * 60_000);
-    const { adminToken, ...programme } = createProgramme(getDb(), { name: "Example programme", demo: true });
+    const { adminToken, ...programme } = createProgramme(getDb(), { name: "Judge mode programme", demo: true });
     return Response.json(programme, { status: 201, headers: { "set-cookie": sessionCookie(adminToken) } });
   });

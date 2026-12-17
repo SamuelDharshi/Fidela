@@ -26,7 +26,7 @@ const sections: [string, string[]][] = [
       "Test money only. It has no value.",
       "The reporter pays from a test wallet that Fidela controls, not from their own wallet.",
       "The two nodes are both run by us, joined directly, and funded from the reporter side.",
-      "Test programmes refund after 3 minutes instead of 48 hours.",
+      "Judge mode: programmes made with Get started refund after 3 minutes instead of 48 hours, so you can watch it. Everything else is real.",
     ],
   ],
   [
