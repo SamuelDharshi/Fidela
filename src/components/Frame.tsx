@@ -12,14 +12,12 @@ export function Frame({ children }: { children: ReactNode }) {
     <>
       <main id="main" className="w-full flex-1">
         {landing ? children : (
-          <div className="mx-auto max-w-[84rem] px-4 py-10 sm:px-7 md:py-16">
-            <div className="max-w-3xl space-y-8 md:max-w-[67rem] md:pl-[19rem]">{children}</div>
-          </div>
+          <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-7 md:py-16">{children}</div>
         )}
       </main>
-      <footer className="border-t border-ink bg-ink text-paper">
+      <footer className="border-t border-line bg-dark text-dark-ink">
         <div className="mx-auto flex max-w-[84rem] flex-wrap items-center justify-between gap-3 px-4 py-5 font-mono text-sm sm:px-7">
-          <span>Testnet only. No real money.</span>
+          <span>Fidela</span>
           <span className="flex items-center gap-2">
             Built on
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -31,7 +29,7 @@ export function Frame({ children }: { children: ReactNode }) {
           </Link>
         </div>
         <svg aria-hidden viewBox="0 0 1000 230" className="block w-full px-2">
-          <text x="0" y="222" textLength="1000" lengthAdjust="spacingAndGlyphs" className="fill-paper/15 font-title font-extrabold" style={{ fontSize: 300 }}>
+          <text x="0" y="222" textLength="1000" lengthAdjust="spacingAndGlyphs" className="fill-white/15 font-title font-extrabold" style={{ fontSize: 300 }}>
             FIDELA
           </text>
         </svg>

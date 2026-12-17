@@ -3,37 +3,62 @@
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useState } from "react";
 
 const buttonStyles = {
-  primary: "bg-ink text-paper hover:bg-accent hover:text-ink",
-  plain: "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
-  danger: "bg-bad text-white hover:bg-ink",
-  light: "bg-paper text-ink hover:bg-accent",
+  primary: "bg-ink text-bg hover:bg-refunded hover:text-white",
+  plain: "border border-line-strong bg-transparent text-ink hover:bg-bg-2",
+  danger: "bg-forfeited text-white hover:bg-[#8f1217]",
+  light: "bg-white text-black hover:bg-refunded hover:text-white",
 };
 
 export const buttonClass = (kind: keyof typeof buttonStyles = "primary") =>
-  `inline-flex min-h-11 touch-manipulation items-center justify-center px-5 py-2 font-mono text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
+  `inline-flex min-h-11 touch-manipulation items-center justify-center rounded-[3px] px-5 py-2 font-mono text-[13px] font-bold disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
 
 export function Button({ kind, className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: keyof typeof buttonStyles }) {
   return <button type="button" className={`${buttonClass(kind)} ${className}`} {...props} />;
 }
 
 export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <section className={`border border-ink p-5 sm:p-6 ${className}`}>{children}</section>
+  <section className={`rounded-[3px] border border-line bg-surface p-5 sm:p-6 ${className}`}>{children}</section>
 );
 
-// A thick bar on the left carries the tone; the words say the same thing, so colour is never the only signal.
+// Every status pairs a colour with an icon and words, so colour is never the only signal.
 const tones = {
-  info: "border-ink border-l-[10px]",
-  safe: "border-ink border-l-[10px] border-l-safe bg-safe-soft text-safe",
-  warn: "border-ink border-l-[10px] border-l-warn bg-warn-soft text-warn",
-  bad: "border-ink border-l-[10px] border-l-bad bg-bad-soft text-bad",
+  info: { bar: "border-l-line-strong", chip: "bg-bg-2 text-ink", glyph: "i" },
+  safe: { bar: "border-l-refunded", chip: "bg-refunded text-white", glyph: "✓" },
+  warn: { bar: "border-l-held", chip: "bg-held text-white", glyph: "!" },
+  bad: { bar: "border-l-forfeited", chip: "bg-forfeited text-white", glyph: "×" },
 };
 
 /** Errors are announced to screen readers at once; everything else politely. */
 export const Notice = ({ tone = "info", children }: { tone?: keyof typeof tones; children: ReactNode }) => (
-  <div role={tone === "bad" ? "alert" : "status"} className={`border p-4 ${tones[tone]}`}>
-    {children}
+  <div role={tone === "bad" ? "alert" : "status"} className={`flex gap-3 rounded-[3px] border border-l-4 border-line bg-surface p-4 ${tones[tone].bar}`}>
+    <span aria-hidden className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-[2px] font-mono text-xs font-bold ${tones[tone].chip}`}>
+      {tones[tone].glyph}
+    </span>
+    <div className="min-w-0">{children}</div>
   </div>
 );
+
+const pills: Record<string, { word: string; cls: string; glyph: string }> = {
+  HELD: { word: "Held", cls: "bg-held text-white", glyph: "●" },
+  LOCKING: { word: "Locking", cls: "bg-bg-2 text-ink border border-line-strong", glyph: "…" },
+  CREATED: { word: "Locking", cls: "bg-bg-2 text-ink border border-line-strong", glyph: "…" },
+  REFUNDING: { word: "Refunding", cls: "bg-refunded text-white", glyph: "↩" },
+  REFUNDED: { word: "Refunded", cls: "bg-refunded text-white", glyph: "↩" },
+  FORFEITING: { word: "Forfeiting", cls: "bg-forfeited text-white", glyph: "×" },
+  FORFEITED: { word: "Forfeited", cls: "bg-forfeited text-white", glyph: "×" },
+  FAILED: { word: "Not locked", cls: "bg-bg-2 text-ink border border-line-strong", glyph: "×" },
+};
+
+/** A status as a word, an icon and a colour. Always a word and an icon, never colour alone. */
+export function StatusPill({ state }: { state: string }) {
+  const pill = pills[state] ?? pills.LOCKING!;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 font-mono text-[11px] font-bold tracking-[0.12em] uppercase ${pill.cls}`}>
+      <span aria-hidden>{pill.glyph}</span>
+      {pill.word}
+    </span>
+  );
+}
 
 export const Loading = ({ label = "Loading…" }: { label?: string }) => (
   <p role="status" className="flex items-center gap-2 text-muted">
@@ -88,15 +113,16 @@ export function Countdown({ deadlineAt, serverTime }: { deadlineAt: number; serv
   return <span className="font-mono tabular-nums">{left > 0 ? duration(left) : "now"}</span>;
 }
 
-/** The top of an app page: a small mono label on the left, a big title on the right. */
+/** The top of an app page: a small label, then a big title. */
 export function PageHead({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
   return (
-    <header className="grid gap-4 md:-ml-[19rem] md:grid-cols-[19rem_1fr] md:gap-0">
-      <p className="font-mono text-sm md:pt-3">{label}</p>
-      <div className="space-y-3">
-        <h1 className="text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-7xl">{title}</h1>
-        {children}
-      </div>
+    <header className="fade-up space-y-3">
+      <p className="label">{label}</p>
+      <h1 className="text-[34px] leading-[1.05] font-bold tracking-[-0.02em] md:text-[56px]">{title}</h1>
+      {children}
     </header>
   );
 }
+
+/** Programmes made before the rename were called "Demo programme". Show the current name. */
+export const programmeName = (name: string) => name.replace(/^demo programme$/i, "Example programme");
