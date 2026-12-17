@@ -358,11 +358,13 @@ with its colour, so colour is never the only signal.
 
 | Forfeited | Public numbers | How it works |
 |---|---|---|
-| <img src="docs/screenshots/desktop-09-forfeited.png" alt="Bond status: the ring breaks apart in red" width="300"> | <img src="docs/screenshots/desktop-10-stats.png" alt="Public stats: not enough data yet" width="300"> | <img src="docs/screenshots/desktop-11-how-it-works.png" alt="How it works: what is real and what you must trust" width="300"> |
+| <img src="docs/screenshots/desktop-09-forfeited.png" alt="Bond status: the ring breaks apart in red" width="300"> | <img src="docs/screenshots/desktop-10-stats.png" alt="Stats page with the live judge view: node status, bond totals, latest bonds and what the node reported" width="300"> | <img src="docs/screenshots/desktop-11-how-it-works.png" alt="How it works: what is real and what you must trust" width="300"> |
 
 **Pitch deck** (`/pitch`, animated slides, arrow keys to move)
 
-<img src="docs/screenshots/desktop-12-pitch-architecture.png" alt="Pitch slide: One worker moves the money, with the architecture drawn as boxes and lines" width="900">
+| <img src="docs/screenshots/desktop-13-pitch-use-case.png" alt="Pitch slide: the use case, a first report from a stranger" width="440"> | <img src="docs/screenshots/desktop-14-pitch-fidela.png" alt="Pitch slide: Fidela, honesty pays back" width="440"> |
+| --- | --- |
+| <img src="docs/screenshots/desktop-12-pitch-how-it-works.png" alt="Pitch slide: lock, report, decide" width="440"> | <img src="docs/screenshots/desktop-15-pitch-architecture.png" alt="Pitch slide: one worker moves the money, with the architecture drawn as boxes and lines" width="440"> |
 
 **On a phone**
 
