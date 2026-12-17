@@ -4,7 +4,7 @@ Two `fnn` v0.10.1 nodes on one Linux machine (here: Ubuntu 24.04 in WSL 2).
 
 | Node | Role | P2P | RPC |
 |---|---|---|---|
-| reporter | demo wallet, pays bonds | 127.0.0.1:8228 | 127.0.0.1:8227 |
+| reporter | test wallet, pays bonds | 127.0.0.1:8228 | 127.0.0.1:8227 |
 | fund | creates, settles and cancels hold invoices | 127.0.0.1:8238 | 127.0.0.1:8237 |
 
 Keys, passwords, node data and logs live in `~/.fidela` inside Linux, outside the project.
@@ -35,7 +35,7 @@ when it accepts the channel.
 wsl -d Ubuntu-24.04 -u root -- python3 -B /mnt/d/bugbounty/scripts/nodes/open_channel.py 1000
 ```
 
-One direct, private channel, funded from the reporter side. This is a demo shortcut and
+One direct, private channel, funded from the reporter side. This is a simplification and
 is disclosed to users. 100 CKB on each side is reserved while the channel is open (99 + 1 shutdown fee): funding
 1000 CKB leaves 900 spendable.
 
@@ -76,7 +76,7 @@ npm run worker               # run exactly one: deadlines and node calls
 
 ```powershell
 npm test                     # 18 tests, stand-in nodes, no testnet needed
-npm run api-demo             # all three endings on testnet (about 4 minutes), writes docs/evidence-api.md
+npm run api-check             # all three endings on testnet (about 4 minutes), writes docs/evidence-api.md
 npm run create-programme -- "Name"   # a real 48-hour programme
 ```
 

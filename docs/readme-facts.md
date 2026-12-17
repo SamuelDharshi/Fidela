@@ -19,7 +19,7 @@ Playwright. Two `fnn` v0.10.1 nodes on CKB testnet. Docker Compose with Caddy fo
 - 19 backend tests (double clicks, decision against timeout, wrong secret, node offline, lost reply,
   restart recovery, node release, one worker at a time).
 - Default bond 5 test CKB. Node limits 52 hours (187,200 s invoice expiry, 187,200,000 ms final delta);
-  app window 48 hours; demo window 3 minutes.
+  app window 48 hours; quick window 3 minutes.
 - Automated accessibility scan: no WCAG 2.1 A/AA violations on the screens it scanned.
 
 **Findings worth telling judges (you will be asked why they matter)**
@@ -38,7 +38,7 @@ releases held bonds by itself.
 **Submission checklist (yours to do)**
 - [ ] Project details on CKBoost, in your own words
 - [ ] Project submission: live link, `docs/judge-steps.md`, video
-- [ ] List real and mocked: `docs/limits.md`
+- [ ] List what is real and simplified: `docs/limits.md`
 - [ ] Give judges access to the code (the repository is local and not pushed)
 - [ ] Check the name Fidela is free to use
 - [ ] Add at least one real quote or the refusals from reporters you asked

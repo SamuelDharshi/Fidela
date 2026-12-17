@@ -21,7 +21,7 @@ The web app has no route to the nodes. The nodes publish no ports. Only the work
 | Worker loop | `src/worker.ts` | Ticks every second. Holds a database lease so only one runs |
 | API | `src/app/api/**` | Records intent; reads status. CSRF, Zod, rate limits in `src/lib/http.ts` |
 | Browser keys | `src/lib/client/keys.ts` | Makes secrets with Web Crypto, keeps them in IndexedDB |
-| Screens | `src/app/**`, `src/components/**` | Landing, demo guide, reporter, bond, inbox, stats, docs |
+| Screens | `src/app/**`, `src/components/**` | Landing, start page, reporter, bond, inbox, stats, docs |
 
 ## States
 
@@ -59,7 +59,7 @@ There is no column for bug details or emails. A programme secret is stored only 
 for a forfeit, so a restarted worker can finish the settlement. Receipt codes are derived from the
 reporter's private link, so the database holds only their hash.
 
-## Limits that protect the demo wallet
+## Limits that protect the wallet
 
 Per-IP rate limits, a 10 CKB bond cap, 5 open bonds per programme, 50 overall, and new locks stop
 when the reporter wallet could fall under 50 CKB spendable.

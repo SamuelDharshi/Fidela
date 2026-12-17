@@ -10,8 +10,8 @@ Open the live link. You need nothing else: no account, wallet or money.
 4. **Junk:** lock a second bond, paste its code, click **Junk…**, pick a reason, **Confirm junk**.
    The result reads "Forfeited" and says the money went to the separate fund.
 5. **No reply:** lock a third bond and do nothing. After 3 minutes it refunds by itself. The timer
-   is shortened for the demo; the real window is 48 hours.
-6. Open **Public numbers** (the guide links it) and **How it works** for what is real, demo and trusted.
+   is shortened so you can watch it; the real window is 48 hours.
+6. Open **Public numbers** and **How it works** for what is real and what you have to trust.
 
 ## Things worth trying
 

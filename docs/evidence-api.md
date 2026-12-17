@@ -1,6 +1,6 @@
 # Phase 2 evidence
 
-Output of `npm run api-demo`: real web app, worker and CKB testnet nodes.
+Output of `npm run api-check`: real web app, worker and CKB testnet nodes.
 
 ```text
 Run: 2026-12-16T18:26:00.521Z

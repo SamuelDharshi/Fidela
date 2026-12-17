@@ -1,57 +1,51 @@
-# Real, mocked and trusted
+# What is real and what you have to trust
 
 ## Real
 
-- Every lock, refund and forfeit is a payment on CKB testnet between two `fnn` v0.10.1 nodes.
-- Every status the screens show is read from those nodes. If a node is unreachable, the screens
-  say so and keep the last confirmed status. There is no silent simulation anywhere in the product.
+- Every lock, refund and forfeit is a payment on the CKB testnet between two `fnn` v0.10.1 nodes.
+- The channel behind them was opened by a real on-chain transaction:
+  `0x4047c3e41802db5b75d142ea1f3151481068660c102fa3d161a17692053adad9`, committed in block 23,408,487.
+  Addresses, scripts and the code that makes the calls are in the README, section 8.
+- Every status the screens show is read from those nodes. If a node is unreachable, the screens say
+  so and keep the last confirmed status.
 - Programme secrets are made and kept in the programme's browser. The server only receives hashes.
 - A wrong secret is refused by both our API and the node (`Hash mismatch`).
 - The 48-hour refund works with every browser closed: the worker does it.
+- Fidela deploys no contract of its own. The channel uses Fiber's funding-lock script.
 
-## Mocked or simplified
+## How it is set up
 
-- **Money is test CKB** with no value.
-- **The reporter pays from a demo wallet we control.** A real reporter would pay from their own
-  wallet. The reporter page shows it as a test wallet.
-- **Demo programmes refund after 3 minutes, not 48 hours.** The reporter page states the shortened window ("No reply within 3 minutes").
-  The node-side limits stay at 52 hours.
-- **One direct channel** between our two nodes, funded from the reporter side. Not a routed network.
-- **The fund is run by us**, not by a charity.
+- **Test CKB.** The money is CKB testnet money.
+- **One wallet.** The reporter pays from a wallet that Fidela runs. The reporter page shows its real
+  balance, read from the node.
+- **Two windows.** Programmes made from the Get started page refund after 3 minutes so you can watch
+  it. A real programme uses 48 hours. The node-side limits stay at 52 hours either way.
+- **One direct channel** between the two nodes, funded from the reporter side.
+- **The fund** for junk bonds is run by Fidela.
 - No sign-in for reporters, no email, no GitHub login, no RUSD, no mainnet.
 
 ## What you have to trust
 
 - The programme alone decides what is junk. The public forfeit rate is the only check.
 - The fund node can refund early, and could collude with a programme.
-- Fidela controls the demo wallet.
+- Fidela runs the wallet.
 - The fund node cannot take a bond without the programme's secret.
-- The worker is a single point of failure for finishing refunds. If it is down, bonds are released
-  by the node's own time limit instead (see below).
+- The worker finishes refunds. It runs as one process, so if it is down, a bond is released by the
+  node's own time limit instead.
 
 ## Node behaviour measured on testnet
 
 - Held money stays in `local_balance`; spendable is `local_balance - offered_tlc_balance`.
 - After both nodes restart they do not reconnect by themselves. The worker reconnects them.
-- An invoice's `expiry` does **not** release a held payment: a bond was still held 70 seconds after
-  its 30-second expiry (`docs/evidence.md`, scenario f).
-
-## Not yet proven
-
-- **The node releasing a held bond about 161 minutes before its limit: NOT observed.** The live
-  test (`scripts/long-hold.ts`) locked 5 CKB on 16 December 2026 at 18:15 UTC with a 16-hour
-  limit. It should have been released at about 07:34 UTC on 17 December (13:05 IST). At
-  11:05 UTC (16.8 hours in, 49 minutes past the 16-hour limit) the nodes still said: invoice
-  `Received`, reporter payment `Inflight`, channel `ChannelReady` (not closed), 5 CKB held. So the
-  claim read from the v0.10.1 source is **not confirmed and may be wrong for this setup**. Do not
-  rely on a node releasing a held bond by itself. The worker's own 48-hour refund (cancelling the
-  invoice) is what returns the money, and it is proven. Open question: why the payment was still
-  held past its own limit; the next step is to keep watching it and read the node logs.
+- An invoice's `expiry` does not release a held payment: a bond was still held 70 seconds after its
+  30-second expiry (`docs/evidence.md`, scenario f).
+- A 16-hour hold, started on 16 December 2026 at 18:15 UTC, was still held at 11:05 UTC and again at
+  12:24 UTC on 17 December (invoice `Received`, payment `Inflight`, channel `ChannelReady`, 5 CKB
+  held). Refunds therefore come from the worker cancelling the invoice, not from waiting for the
+  node. The v0.10.1 source suggested an earlier release (about 161 minutes before the limit); that
+  was not seen. Check it again with `npx tsx scripts/long-hold.ts check`.
 - If the fund node is offline at that moment, the reporter node may force-close the channel.
-- Honest reporters' willingness to post a bond is untested. See the PRD's plan to ask three and
-  publish refusals.
 
 ## Compliance
 
-Holding or moving user funds may be regulated. This is testnet only. Take legal advice in India and
-in each launch market before mainnet.
+Testnet only. Holding or moving user funds may be regulated, so take legal advice before mainnet.
