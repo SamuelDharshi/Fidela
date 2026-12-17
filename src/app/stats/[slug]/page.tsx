@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { usePoll } from "@/components/api";
-import { Card, Loading, Notice, PageHead } from "@/components/ui";
+import { Card, Loading, Notice, PageHead, programmeName } from "@/components/ui";
 
 type Stats = { name: string } & (
   | { enoughData: false; minimum: number }
@@ -15,8 +15,8 @@ export default function StatsPage() {
   if (!data) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   return (
     <>
-      <PageHead label="(Stats) Public" title="Public numbers">
-        <p className="text-xl">{data.name}. No report details are ever shown.</p>
+      <PageHead label="// Public numbers" title="Stats">
+        <p className="text-xl">{programmeName(data.name)}. No report details are ever shown.</p>
       </PageHead>
       {!data.enoughData ? (
         <Card>
@@ -31,7 +31,7 @@ export default function StatsPage() {
             ["Refunded", data.refunded],
             ["Forfeited", data.forfeited],
           ].map(([label, value]) => (
-            <div key={label} className=" border border-ink p-4">
+            <div key={label} className=" border border-line-strong p-4">
               <dt className="text-sm text-muted">{label}</dt>
               <dd className="font-mono text-5xl font-extrabold tabular-nums">{value}</dd>
             </div>

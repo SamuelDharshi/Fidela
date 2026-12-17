@@ -21,10 +21,10 @@ const sections: [string, string[]][] = [
     ],
   ],
   [
-    "What is demo",
+    "What is for testing",
     [
       "Test money only. It has no value.",
-      "The reporter pays from a demo wallet that Fidela controls, not from their own wallet.",
+      "The reporter pays from a test wallet that Fidela controls, not from their own wallet.",
       "The two nodes are both run by us, joined directly, and funded from the reporter side.",
       "Test programmes refund after 3 minutes instead of 48 hours.",
     ],
@@ -35,7 +35,7 @@ const sections: [string, string[]][] = [
       "The programme alone decides what is junk. The public forfeit rate is the only check.",
       "Our fund node can refund a bond early.",
       "The fund for junk bonds is run by us, not by a charity.",
-      "Fidela controls the demo wallet.",
+      "Fidela controls the test wallet.",
       "The fund node cannot take a bond without the programme's key.",
     ],
   ],
@@ -44,7 +44,7 @@ const sections: [string, string[]][] = [
 export default function HowItWorks() {
   return (
     <>
-      <PageHead label="(Docs) Overview" title="How it works" />
+      <PageHead label="// Overview" title="How it works" />
       {sections.map(([title, items]) => (
         <Card key={title}>
           <h2 className="mb-3 text-3xl font-extrabold tracking-tight">{title}</h2>
