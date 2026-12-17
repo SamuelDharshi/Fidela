@@ -24,7 +24,7 @@ The result is that a developer cannot answer the one question a hold-based produ
 > **"This payment is held. When, exactly, will it stop being held, and how will I find out?"**
 
 In our tests the answer was: *not when the invoice says, not when we expected from the source, and
-you find out only by polling two different nodes.* One held payment was still `Inflight` **18 hours
+you find out only by polling two different nodes.* One held payment was still `Inflight` **23.5 hours
 into a 16-hour limit**.
 
 We propose a small, backward-compatible change: make the hold a **first-class object with one state,
@@ -65,7 +65,7 @@ What we found, one by one:
 | # | Finding | How sure |
 |---|---|---|
 | 1 | **Invoice `expiry` does not release a held payment.** With a 30 s expiry, the bond was still held 70 s after it. | MEASURED (`docs/evidence.md`, scenario f) |
-| 2 | **A held payment outlived its own limit.** Locked 16 Dec 2026 18:15 UTC with a 16 h limit. At 17 Dec 11:05 UTC (16.8 h) and again at 12:24 UTC (18.1 h): invoice `Received`, payment `Inflight`, channel `ChannelReady`, 5 CKB held. | MEASURED (`scripts/long-hold.ts check`) |
+| 2 | **A held payment outlived its own limit.** Locked 16 Dec 2026 18:15 UTC with a 16 h limit. At 17 Dec 11:05 UTC (16.8 h), 12:24 UTC (18.1 h) and again at 17:47 UTC (23.5 h, 7.5 h past the limit): invoice `Received`, payment `Inflight`, channel `ChannelReady`, 5 CKB held. | MEASURED (`scripts/long-hold.ts check`) |
 | 3 | **The source suggests an early removal we never saw.** The code appears to remove a held TLC about 160 min (plus a 60 s check) before the payment limit. It did not happen in our run. | SOURCE-READ, then contradicted by (2) |
 | 4 | **Nodes do not reconnect after a restart.** After restarting both, no peers appeared within 60 s. A manual `connect_peer` was needed. | MEASURED (scenario e) |
 | 5 | **Held money is inside `local_balance`.** "Can I take another payment?" needs `local_balance - offered_tlc_balance`, which you must know to compute. | MEASURED |

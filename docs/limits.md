@@ -39,8 +39,8 @@
 - After both nodes restart they do not reconnect by themselves. The worker reconnects them.
 - An invoice's `expiry` does not release a held payment: a bond was still held 70 seconds after its
   30-second expiry (`docs/evidence.md`, scenario f).
-- A 16-hour hold, started on 16 December 2026 at 18:15 UTC, was still held at 11:05 UTC and again at
-  12:24 UTC on 17 December (invoice `Received`, payment `Inflight`, channel `ChannelReady`, 5 CKB
+- A 16-hour hold, started on 16 December 2026 at 18:15 UTC, was still held at 11:05 UTC, at
+  12:24 UTC and at 17:47 UTC on 17 December, which is 23.5 hours in (invoice `Received`, payment `Inflight`, channel `ChannelReady`, 5 CKB
   held). Refunds therefore come from the worker cancelling the invoice, not from waiting for the
   node. The v0.10.1 source suggested an earlier release (about 161 minutes before the limit); that
   was not seen. Check it again with `npx tsx scripts/long-hold.ts check`.
