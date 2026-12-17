@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { api, usePoll } from "@/components/api";
 import type { InboxData } from "@/components/demo";
-import { Button, Card, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice, PageHead } from "@/components/ui";
+import { Button, Card, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice, PageHead, StatusPill, programmeName } from "@/components/ui";
 import { findKey, keysFor, makeKeys, saveKeys, type StoredKey } from "@/lib/client/keys";
 
 const categories = [
@@ -15,7 +15,7 @@ const categories = [
 ] as const;
 
 type Pending = InboxData["pending"][number];
-const field = "min-h-11 w-full border border-ink bg-transparent px-3 font-mono";
+const field = "min-h-11 w-full rounded-[3px] border border-line-strong bg-surface px-3 font-mono";
 
 export default function Inbox() {
   const { data, error, reload } = usePoll<InboxData>("/api/inbox");
@@ -25,12 +25,12 @@ export default function Inbox() {
   if (!data) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   return (
     <>
-      <PageHead label="(Programme) Inbox" title="Programme inbox">
-        <p className="font-mono text-sm">{data.name}</p>
+      <PageHead label="// Programme inbox" title="Inbox">
+        <p className="font-mono text-sm text-muted">{programmeName(data.name)}</p>
       </PageHead>
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!data.nodesOnline && <NodeOffline />}
-      <div role="tablist" aria-label="Inbox" className="flex border-b border-ink font-mono text-sm font-bold">
+      <div role="tablist" aria-label="Inbox" className="flex border-b border-line">
         {(
           [
             ["decide", `Decide (${data.pending.length})`],
@@ -43,37 +43,51 @@ export default function Inbox() {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`min-h-11 px-4 ${tab === id ? "bg-ink text-paper" : "hover:bg-ink/10"}`}
+            className={`label min-h-11 px-4 ${tab === id ? "border-b-2 border-line-strong text-ink" : "hover:text-ink"}`}
           >
             {label}
           </button>
         ))}
       </div>
       {tab === "decide" ? (
-        <div role="tabpanel" className="space-y-6">
-      <CheckCode inbox={data} />
-      <Outcome bond={data.resolved.find((b) => b.id === decided)} />
-      <section className="space-y-3" aria-labelledby="pending">
-        <h2 id="pending" className="text-3xl font-extrabold tracking-tight">
-          Waiting for your decision
-        </h2>
-        {data.pending.length === 0 && (
-          <Card>
-            <p className="text-muted">Nothing is waiting. Held bonds show up here.</p>
-          </Card>
-        )}
-        {data.pending.map((bond) => (
-          <BondRow
-            key={bond.id}
-            bond={bond}
-            inbox={data}
-            onChange={() => {
-              setDecided(bond.id);
-              reload();
-            }}
-          />
-        ))}
-      </section>
+        <div role="tabpanel" className="space-y-8">
+          <CheckCode inbox={data} />
+          <Outcome bond={data.resolved.find((b) => b.id === decided)} />
+          <section aria-labelledby="pending">
+            <h2 id="pending" className="label mb-3">
+              {"// Waiting for your decision"}
+            </h2>
+            {data.pending.length === 0 ? (
+              <Card>
+                <p className="text-muted">Nothing is waiting. Held bonds show up here.</p>
+              </Card>
+            ) : (
+              <table className="w-full border-collapse text-left">
+                <thead className="max-md:sr-only">
+                  <tr className="border-b border-line-strong">
+                    {["Receipt", "Amount", "Time left", "Status", "Action"].map((h) => (
+                      <th key={h} scope="col" className="label px-3 py-2 font-normal">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.pending.map((bond) => (
+                    <BondRow
+                      key={bond.id}
+                      bond={bond}
+                      inbox={data}
+                      onChange={() => {
+                        setDecided(bond.id);
+                        reload();
+                      }}
+                    />
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
         </div>
       ) : (
         <div role="tabpanel">
@@ -98,7 +112,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
   }
   return (
     <>
-      <PageHead label="(Programme) Sign in" title="Programme inbox" />
+      <PageHead label="// Programme inbox" title="Sign in" />
       <Card>
       <form onSubmit={submit} className="space-y-3">
         <label className="block font-semibold" htmlFor="admin">
@@ -111,7 +125,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
       <p className="mt-4">
         Just looking?{" "}
         <Link href="/demo" className="underline">
-          Try the demo
+          Get started
         </Link>
       </p>
     </Card>
@@ -146,7 +160,7 @@ function CheckCode({ inbox }: { inbox: InboxData }) {
   const found = result.bond && (inbox.pending.find((b) => b.id === result.bond!.id) ?? result.bond);
   return (
     <Card>
-      <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Check a receipt code</h2>
+      <h2 className="label mb-3">// Check a receipt code</h2>
       <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
         <label className="sr-only" htmlFor="code">
           Receipt code from the report
@@ -173,6 +187,7 @@ function CheckCode({ inbox }: { inbox: InboxData }) {
   );
 }
 
+/** One pending bond as a row of the ledger. Stacks into a block on a phone. */
 function BondRow({ bond, inbox, onChange }: { bond: Pending; inbox: InboxData; onChange: () => void }) {
   const [junk, setJunk] = useState(false);
   const [category, setCategory] = useState("");
@@ -200,60 +215,76 @@ function BondRow({ bond, inbox, onChange }: { bond: Pending; inbox: InboxData; o
       await api(`/api/inbox/bonds/${bond.id}/junk`, { category, secret: key.secret });
     });
 
+  const cell = "block px-3 py-1.5 before:label before:mr-2 before:content-[attr(data-label)] md:table-cell md:py-3 md:before:content-none";
   return (
-    <Card>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-2xl font-extrabold tracking-tight">
-          Bond #{bond.id} · {ckb(bond.amount)}
-        </h3>
-        <p className="text-muted">
+    <>
+      <tr className="block border-b border-line py-2 md:table-row">
+        <td data-label="Receipt" className={`${cell} font-mono`}>
+          <span className="font-bold">Bond #{bond.id}</span> <span className="text-muted">{bond.paymentHash.slice(0, 8)}…</span>
+        </td>
+        <td data-label="Amount" className={`${cell} font-mono tabular-nums`}>
+          {ckb(bond.amount)}
+        </td>
+        <td data-label="Time left" className={`${cell} font-mono tabular-nums`}>
           {bond.state === "HELD" ? (
             <>
-              Auto-refund in <Countdown deadlineAt={bond.deadlineAt} serverTime={inbox.serverTime} />
+              <span className="sr-only">Auto-refund in </span>
+              <Countdown deadlineAt={bond.deadlineAt} serverTime={inbox.serverTime} />
             </>
           ) : (
             "Waiting for the payment node…"
           )}
-        </p>
-      </div>
-      {bond.state === "HELD" && !junk && (
-        <div className="mt-3 flex flex-wrap gap-3">
-          <Button disabled={busy} onClick={goodFaith} aria-label={`Good faith, refund bond ${bond.id}`}>
-            Good faith
-          </Button>
-          <Button kind="plain" disabled={busy} onClick={() => setJunk(true)} aria-label={`Junk, bond ${bond.id}`}>
-            Junk…
-          </Button>
-        </div>
+        </td>
+        <td data-label="Status" className={cell}>
+          <StatusPill state={bond.state} />
+        </td>
+        <td data-label="Action" className={cell}>
+          {bond.state === "HELD" && !junk && (
+            <span className="flex flex-wrap gap-2">
+              <Button disabled={busy} onClick={goodFaith} aria-label={`Good faith, refund bond ${bond.id}`}>
+                Good faith
+              </Button>
+              <Button kind="plain" disabled={busy} onClick={() => setJunk(true)} aria-label={`Junk, bond ${bond.id}`}>
+                Junk…
+              </Button>
+            </span>
+          )}
+        </td>
+      </tr>
+      {(junk || error) && (
+        <tr className="block border-b border-line bg-surface md:table-row">
+          <td colSpan={5} className="block p-4 md:table-cell">
+            {bond.state === "HELD" && junk && (
+              <fieldset className="space-y-3">
+                <legend className="font-bold">Why is it junk?</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {categories.map(([value, label]) => (
+                    <label key={value} className="flex min-h-11 items-center gap-2 rounded-[3px] border border-line px-3 has-[:checked]:border-line-strong has-[:checked]:bg-bg-2">
+                      <input type="radio" name={`category-${bond.id}`} value={value} checked={category === value} onChange={() => setCategory(value)} />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+                <p className="text-sm text-muted">The reporter loses this bond to the separate fund. This can&apos;t be undone.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Button kind="danger" disabled={busy || !category} onClick={confirmJunk}>
+                    Confirm junk
+                  </Button>
+                  <Button kind="plain" onClick={() => setJunk(false)}>
+                    Cancel
+                  </Button>
+                </div>
+              </fieldset>
+            )}
+            {error && (
+              <div className="mt-3">
+                <Notice tone="bad">{error}</Notice>
+              </div>
+            )}
+          </td>
+        </tr>
       )}
-      {bond.state === "HELD" && junk && (
-        <fieldset className="mt-3 space-y-3">
-          <legend className="font-semibold">Why is it junk?</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {categories.map(([value, label]) => (
-              <label key={value} className="flex min-h-11 items-center gap-2 border border-ink px-3 has-[:checked]:bg-ink has-[:checked]:text-paper">
-                <input type="radio" name={`category-${bond.id}`} value={value} checked={category === value} onChange={() => setCategory(value)} />
-                {label}
-              </label>
-            ))}
-          </div>
-          <p className="text-sm text-muted">The reporter loses this bond to the separate fund. This can&apos;t be undone.</p>
-          <div className="flex flex-wrap gap-3">
-            <Button kind="danger" disabled={busy || !category} onClick={confirmJunk}>
-              Confirm junk
-            </Button>
-            <Button kind="plain" onClick={() => setJunk(false)}>
-              Cancel
-            </Button>
-          </div>
-        </fieldset>
-      )}
-      {error && (
-        <div className="mt-3">
-          <Notice tone="bad">{error}</Notice>
-        </div>
-      )}
-    </Card>
+    </>
   );
 }
 
