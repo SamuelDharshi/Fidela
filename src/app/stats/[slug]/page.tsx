@@ -2,7 +2,7 @@
 
 import { useParams } from "next/navigation";
 import { usePoll } from "@/components/api";
-import { Card, Loading, Notice } from "@/components/ui";
+import { Card, Loading, Notice, PageHead } from "@/components/ui";
 
 type Stats = { name: string } & (
   | { enoughData: false; minimum: number }
@@ -15,13 +15,12 @@ export default function StatsPage() {
   if (!data) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   return (
     <>
-      <div>
-        <h1 className="text-2xl font-bold">Public numbers</h1>
-        <p className="text-muted">{data.name}. No report details are ever shown.</p>
-      </div>
+      <PageHead label="(Stats) Public" title="Public numbers">
+        <p className="text-xl">{data.name}. No report details are ever shown.</p>
+      </PageHead>
       {!data.enoughData ? (
         <Card>
-          <h2 className="text-lg font-bold">Not enough data</h2>
+          <h2 className="text-2xl font-extrabold tracking-tight">Not enough data</h2>
           <p className="text-muted">A forfeit rate appears after {data.minimum} resolved bonds.</p>
         </Card>
       ) : (
@@ -32,9 +31,9 @@ export default function StatsPage() {
             ["Refunded", data.refunded],
             ["Forfeited", data.forfeited],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-sm border border-line bg-white/50 p-4">
+            <div key={label} className=" border border-ink p-4">
               <dt className="text-sm text-muted">{label}</dt>
-              <dd className="text-2xl font-bold">{value}</dd>
+              <dd className="font-mono text-5xl font-extrabold tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>

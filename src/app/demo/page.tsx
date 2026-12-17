@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePoll } from "@/components/api";
 import { type Demo, doneEndings, ENDINGS, type InboxData, readDemo, writeDemo } from "@/components/demo";
 import { StartDemo } from "@/components/StartDemo";
-import { buttonClass, Card, DemoLabel, Loading, Notice } from "@/components/ui";
+import { buttonClass, Card, DemoLabel, Loading, Notice, PageHead } from "@/components/ui";
 
 export default function DemoPage() {
   const [demo, setDemo] = useState<Demo | null | undefined>(undefined);
@@ -20,30 +20,30 @@ export default function DemoPage() {
   if (demo === undefined) return <Loading />;
   if (!demo || error?.status === 401 || (data && data.slug !== demo.slug)) {
     return (
-      <Card>
-        <h1 className="mb-3 text-2xl font-bold">Try the demo</h1>
-        <p className="mb-4">You&apos;ll play both the reporter and the programme.</p>
+      <>
+        <PageHead label="(Demo) Start" title="Try the demo">
+          <p className="text-xl">You&apos;ll play both the reporter and the programme.</p>
+        </PageHead>
         <StartDemo label="Start a demo" />
-      </Card>
+      </>
     );
   }
   const done = data ? doneEndings(data) : new Set<string>();
   return (
     <>
-      <div className="space-y-2">
+      <PageHead label="(Demo) Ready" title="Your demo programme is ready">
         <DemoLabel />
-        <h1 className="text-2xl font-bold">Your demo programme is ready</h1>
-        <p>
+        <p className="max-w-2xl text-xl">
           You play both sides: the <strong>reporter</strong> who locks a bond, and the <strong>programme</strong> that
           decides. The keys for your demo stay in this browser.
         </p>
-      </div>
+      </PageHead>
       {error && <Notice tone="bad">{error.message}</Notice>}
       <ol className="space-y-3">
         {ENDINGS.map((ending, i) => (
           <li key={ending.id}>
             <Card>
-              <h2 className="text-lg font-bold">
+              <h2 className="text-2xl font-extrabold tracking-tight">
                 {i + 1}. {ending.title} {done.has(ending.id) && <span className="text-safe">✓ Done</span>}
               </h2>
               <p className="text-muted">{ending.how}</p>

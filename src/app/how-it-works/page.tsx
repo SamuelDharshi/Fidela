@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Card } from "@/components/ui";
+import { Card, PageHead } from "@/components/ui";
 
 export const metadata: Metadata = { title: "How it works" };
 
@@ -44,10 +44,10 @@ const sections: [string, string[]][] = [
 export default function HowItWorks() {
   return (
     <>
-      <h1 className="text-3xl font-bold">How it works</h1>
+      <PageHead label="(Docs) Overview" title="How it works" />
       {sections.map(([title, items]) => (
         <Card key={title}>
-          <h2 className="mb-2 text-xl font-bold">{title}</h2>
+          <h2 className="mb-3 text-3xl font-extrabold tracking-tight">{title}</h2>
           <ul className="list-disc space-y-1 pl-5">
             {items.map((item) => (
               <li key={item}>{item}</li>

@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, usePoll } from "@/components/api";
 import { readDemo, writeDemo } from "@/components/demo";
-import { Button, Card, ckb, DemoLabel, duration, Loading, Notice } from "@/components/ui";
+import { Button, Card, ckb, DemoLabel, duration, Loading, Notice, PageHead } from "@/components/ui";
 
 interface Page {
   name: string;
@@ -42,14 +42,13 @@ export default function ReporterPage() {
 
   return (
     <>
-      <div className="space-y-2">
+      <PageHead label="(Reporter) Bond" title={ckb(data.bondAmount)}>
         {data.isDemo && <DemoLabel />}
-        <p className="text-muted">{data.name} asks first-time reporters for a refundable bond</p>
-        <h1 className="text-4xl font-bold">{ckb(data.bondAmount)}</h1>
-        <p>Locked, not spent. You pay no fee.</p>
-      </div>
+        <p className="font-mono text-sm">{data.name} asks first-time reporters for a refundable bond</p>
+        <p className="text-xl">Locked, not spent. You pay no fee.</p>
+      </PageHead>
       <Card>
-        <h2 className="mb-2 text-lg font-bold">What happens to it</h2>
+        <h2 className="mb-3 text-2xl font-extrabold tracking-tight">What happens to it</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Reported in good faith: you get it back, even if the bug is invalid.</li>
           <li>Junk (made-up, copied, no evidence or spam): it goes to a separate fund, never to the programme.</li>

@@ -67,8 +67,8 @@ export default function BondPage() {
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!bond.nodesOnline && <NodeOffline />}
       <Notice tone={status.tone}>
-        <h1 className="text-3xl font-bold">{status.title}</h1>
-        <p className="mt-1">{status.text}</p>
+        <h1 className="text-5xl leading-none font-extrabold tracking-[-0.04em] md:text-7xl">{status.title}</h1>
+        <p className="mt-3 text-xl">{status.text}</p>
         {bond.state === "HELD" && bond.deadlineAt && (
           <p className="mt-2 font-semibold">
             Automatic refund in <Countdown deadlineAt={bond.deadlineAt} serverTime={bond.serverTime} />
@@ -78,8 +78,8 @@ export default function BondPage() {
 
       {bond.receiptCode && !finished && (
         <Card>
-          <h2 className="mb-2 text-lg font-bold">Your receipt code</h2>
-          <p className="mb-3 rounded-sm bg-paper p-3 font-mono text-lg break-all">{bond.receiptCode}</p>
+          <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Your receipt code</h2>
+          <p className="mb-3 bg-ink p-3 font-mono text-xl font-bold break-all text-paper">{bond.receiptCode}</p>
           <CopyButton value={bond.receiptCode} label="Copy receipt code" />
           {bond.state === "HELD" && (
             <p className="mt-3 text-muted">
@@ -96,7 +96,7 @@ export default function BondPage() {
         </Link>
       )}
 
-      <details className="rounded-sm border border-line bg-white/50 p-4">
+      <details className=" border border-ink p-4">
         <summary className="min-h-8 cursor-pointer font-semibold">Technical details</summary>
         <dl className="mt-2 space-y-2 text-sm">
           <dt className="font-semibold">Payment hash</dt>
