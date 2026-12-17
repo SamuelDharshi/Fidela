@@ -79,7 +79,7 @@ export default function BondPage() {
       {bond.receiptCode && !finished && (
         <Card>
           <h2 className="mb-2 text-lg font-bold">Your receipt code</h2>
-          <p className="mb-3 rounded-lg bg-paper p-3 font-mono text-lg break-all">{bond.receiptCode}</p>
+          <p className="mb-3 rounded-sm bg-paper p-3 font-mono text-lg break-all">{bond.receiptCode}</p>
           <CopyButton value={bond.receiptCode} label="Copy receipt code" />
           {bond.state === "HELD" && (
             <p className="mt-3 text-muted">
@@ -96,7 +96,7 @@ export default function BondPage() {
         </Link>
       )}
 
-      <details className="rounded-xl border border-line bg-white p-4">
+      <details className="rounded-sm border border-line bg-white/50 p-4">
         <summary className="min-h-8 cursor-pointer font-semibold">Technical details</summary>
         <dl className="mt-2 space-y-2 text-sm">
           <dt className="font-semibold">Payment hash</dt>

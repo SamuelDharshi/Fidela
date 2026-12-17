@@ -32,7 +32,7 @@ export default function StatsPage() {
             ["Refunded", data.refunded],
             ["Forfeited", data.forfeited],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-xl border border-line bg-white p-4">
+            <div key={label} className="rounded-sm border border-line bg-white/50 p-4">
               <dt className="text-sm text-muted">{label}</dt>
               <dd className="text-2xl font-bold">{value}</dd>
             </div>
