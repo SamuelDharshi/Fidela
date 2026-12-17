@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo-readme.svg" alt="Fidela logo" width="96" height="96">
+  <img src="docs/logo-readme@2x.png" alt="Fidela logo" width="96" height="96">
 </p>
 
 <h1 align="center">Fidela</h1>
