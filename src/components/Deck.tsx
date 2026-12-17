@@ -84,40 +84,93 @@ function Hold() {
 
 const slides: { label: string; body: ReactNode; green?: boolean }[] = [
   {
-    label: "Fidela",
+    label: "Use case",
     body: (
       <>
         <Step n={0}>
-          <Logo className="text-3xl" />
+          <Title>The use case: a first report from a stranger.</Title>
+        </Step>
+        <div className="mt-8 grid max-w-6xl gap-4 md:grid-cols-3">
+          <Step n={1} className="border border-line p-5">
+            <p className="font-mono text-xs tracking-widest uppercase">Who it is for</p>
+            <p className="mt-2 text-xl font-bold">Bug bounty programmes and the people who report to them.</p>
+            <p className="mt-2 text-muted">Programmes drown in reports. Honest first-timers want a fair hearing.</p>
+          </Step>
+          <Step n={2} className="border border-line p-5">
+            <p className="font-mono text-xs tracking-widest uppercase">The moment</p>
+            <p className="mt-2 text-xl font-bold">Someone new sends a report. Real or junk?</p>
+            <p className="mt-2 text-muted">Today you read all of it, or ignore it and risk missing a real bug.</p>
+          </Step>
+          <Step n={3} className="bg-forest p-5 text-white">
+            <p className="font-mono text-xs tracking-widest uppercase">With Fidela</p>
+            <p className="mt-2 text-xl font-bold">The reporter locks 5 CKB and pastes a receipt code.</p>
+            <p className="mt-2 text-white/80">The programme sees a held bond and can open the report first.</p>
+          </Step>
+        </div>
+        <ol className="mt-6 grid max-w-6xl gap-3 font-mono text-sm md:grid-cols-3">
+          {[
+            ["Honest, even if wrong", "Good faith: the bond is refunded."],
+            ["Junk", "A reason is given. The bond goes to a separate fund, never to the programme."],
+            ["No reply", "Refunded automatically after 48 hours."],
+          ].map(([head, text], i) => (
+            <Step key={head} n={i + 4} className="border-l-4 border-white pl-4">
+              <span className="block font-bold">{head}</span>
+              {text}
+            </Step>
+          ))}
+        </ol>
+      </>
+    ),
+    green: true,
+  },
+  {
+    label: "Problem: spam",
+    green: true,
+    body: (
+      <>
+        <Step n={0}>
+          <p className="font-mono text-sm tracking-widest uppercase">Problem 1 of 3</p>
         </Step>
         <Step n={1}>
-          <h1 className="mt-6 text-5xl leading-[0.92] font-extrabold tracking-[-0.045em] uppercase sm:text-7xl md:text-[9rem]">
-            Be honest.
-            <br />
-            Get it back.
-          </h1>
+          <Title>Free to report means free to spam.</Title>
         </Step>
         <Step n={2}>
-          <p className="mt-8 max-w-2xl text-xl">A refundable bond for bug reports, on the Fiber Network on Nervos CKB.</p>
+          <p className="mt-10 max-w-3xl border-l-4 border-white pl-5 text-2xl">Programmes read a lot of made-up, copied and empty reports, and every one costs real time.</p>
         </Step>
       </>
     ),
   },
   {
-    label: "The problem",
+    label: "Problem: fees",
+    green: false,
+    body: (
+      <>
+        <Step n={0}>
+          <p className="font-mono text-sm tracking-widest uppercase">Problem 2 of 3</p>
+        </Step>
+        <Step n={1}>
+          <Title>A fee punishes honest first-timers too.</Title>
+        </Step>
+        <Step n={2}>
+          <p className="mt-10 max-w-3xl border-l-4 border-white pl-5 text-2xl">Anything that stops the spammer also stops the person who found a real bug.</p>
+        </Step>
+      </>
+    ),
+  },
+  {
+    label: "Problem: no signal",
     green: true,
     body: (
       <>
         <Step n={0}>
-          <Title>Free to report means free to spam.</Title>
+          <p className="font-mono text-sm tracking-widest uppercase">Problem 3 of 3</p>
         </Step>
-        <ul className="mt-10 grid max-w-3xl gap-3 text-xl">
-          {["Programmes read a lot of made-up, copied and empty reports.", "A fee punishes honest first-timers too.", "There is no way to tell the two apart before reading."].map((line, i) => (
-            <Step key={line} n={i + 1} className="border-l-4 border-white pl-4">
-              {line}
-            </Step>
-          ))}
-        </ul>
+        <Step n={1}>
+          <Title>No way to tell them apart before reading.</Title>
+        </Step>
+        <Step n={2}>
+          <p className="mt-10 max-w-3xl border-l-4 border-white pl-5 text-2xl">By the time you know a report is junk, you have already spent the time.</p>
+        </Step>
       </>
     ),
   },
@@ -142,6 +195,53 @@ const slides: { label: string; body: ReactNode; green?: boolean }[] = [
             <Step key={name} n={i + 2} className="border border-line p-5">
               <p className="text-3xl font-extrabold">{name}</p>
               <p className="mt-2 text-muted">{text}</p>
+            </Step>
+          ))}
+        </ul>
+      </>
+    ),
+  },
+  {
+    label: "Fidela",
+    green: true,
+    body: (
+      <>
+        <Step n={0}>
+          <div className="flex items-center gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icon.svg" alt="" width={72} height={72} className="rounded-2xl" />
+            <Logo className="text-4xl" />
+          </div>
+        </Step>
+        <Step n={1}>
+          <h1 className="mt-8 text-5xl leading-[0.92] font-extrabold tracking-[-0.04em] uppercase sm:text-7xl md:text-[8rem]">
+            Honesty
+            <br />
+            pays back.
+          </h1>
+        </Step>
+        <Step n={2}>
+          <p className="mt-8 max-w-2xl text-xl">A deposit you get back for being honest, not for being right.</p>
+        </Step>
+      </>
+    ),
+  },
+  {
+    label: "What it is",
+    body: (
+      <>
+        <Step n={0}>
+          <Title>A small bond that stays locked, never spent.</Title>
+        </Step>
+        <ul className="mt-10 grid max-w-4xl gap-3 text-xl">
+          {[
+            "A first-time reporter locks a small refundable bond (5 CKB) and gets a receipt code.",
+            "They paste the code into the programme's own private report. Fidela never sees the bug.",
+            "The programme chooses: good faith is refunded, junk goes to a separate fund, silence refunds on its own.",
+            "Built on the Fiber Network on Nervos CKB. Every status comes from the payment network.",
+          ].map((line, i) => (
+            <Step key={line} n={i + 1} className="border-l-4 border-white pl-4">
+              {line}
             </Step>
           ))}
         </ul>
