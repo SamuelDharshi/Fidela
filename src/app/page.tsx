@@ -11,18 +11,17 @@ export default function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-line">
-        {/* The dotted smoke on the right: decorative, fades out toward the text. */}
-        <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full opacity-60 md:w-[62%] md:opacity-100 [mask-image:linear-gradient(90deg,transparent,black_40%)]">
+        {/* The dotted smoke fills the whole hero, behind the headline. Decorative. */}
+        <div aria-hidden className="hero-art absolute inset-0 -z-10 opacity-70">
           <Dither variant="smoke" tone="light" />
         </div>
-        <div className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-[84rem] flex-col justify-center gap-8 px-4 py-16 sm:px-7">
-          <h1 className="text-[2.7rem] leading-[0.92] font-extrabold tracking-[-0.045em] uppercase sm:text-7xl md:text-[8rem]">
-            Be honest.
-            <br />
-            Get it back
-            <span aria-hidden className="ml-1 inline-block h-[0.78em] w-[0.07em] bg-ink align-baseline motion-safe:animate-pulse" />
+        <div className="hero-copy mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-[84rem] flex-col justify-center gap-8 px-4 py-16 sm:px-7">
+          {/* Two lines at a medium size. */}
+          <h1 className="font-hero leading-[0.92] font-extrabold tracking-[-0.035em] text-ink uppercase">
+            <span className="block text-[clamp(44px,9.5vw,8.5rem)]">Honesty</span>
+            <span className="block text-[clamp(44px,9.5vw,8.5rem)] whitespace-nowrap">pays back</span>
           </h1>
-          <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="max-w-xl text-base leading-relaxed md:text-lg">
             A small refundable bond on bug reports. Good faith is refunded even if the bug is wrong, junk goes to a separate fund, and silence
             refunds on its own.
           </p>
@@ -30,7 +29,7 @@ export default function Home() {
             <StartDemo />
             <a
               href="#endings"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink px-5 font-mono text-xs tracking-[0.06em] hover:bg-ink hover:text-paper"
+              className="inline-flex min-h-11 items-center gap-2 rounded-[3px] border border-line-strong px-5 font-mono text-xs tracking-[0.06em] hover:bg-ink hover:text-bg"
             >
               <span aria-hidden className="text-teal">
                 ◇

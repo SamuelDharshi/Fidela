@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 const endings = [
   {
     word: "Refund",
-    wordClass: "font-flex text-accent endings-stretch",
+    wordClass: "font-title text-accent endings-stretch",
     name: "Good faith",
     text: "The programme says the report was honest. The bond goes back, even if the bug is invalid.",
     tags: ["5 CKB back", "Even if invalid"],
@@ -11,7 +11,7 @@ const endings = [
   },
   {
     word: "Forfeit",
-    wordClass: "font-serif",
+    wordClass: "font-title",
     name: "Junk",
     text: "The programme marks it junk and picks a reason. The bond goes to a separate fund, never to the programme.",
     tags: ["Reason required", "Separate fund"],
@@ -33,19 +33,19 @@ export function Endings() {
       <div className="mb-12 grid gap-8 md:grid-cols-[19rem_1fr]">
         <p className="font-mono text-sm">(02) Three endings</p>
         <Reveal>
-          <h2 id="endings" className="stretch-title text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-8xl">
+          <h2 id="endings" className="text-4xl leading-[1] font-bold tracking-[-0.02em] md:text-6xl">
             One bond.
             <br />
             Three ways out.
           </h2>
         </Reveal>
       </div>
-      <ol className="grid border border-ink md:grid-cols-3">
+      <ol className="grid border border-line-strong md:grid-cols-3">
         {endings.map((e, i) => (
-          <li key={e.name} className="border-b border-ink last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0">
+          <li key={e.name} className="border-b border-line-strong last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0">
             <Reveal delay={i * 120} className="h-full">
-              <div className={`flex h-full min-h-[34rem] flex-col justify-between p-6 ${e.dark ? "bg-ink text-paper" : ""}`}>
-                <p aria-hidden className={`${e.wordClass} text-6xl leading-none font-extrabold md:text-7xl`}>
+              <div className={`flex h-full min-h-[34rem] flex-col justify-between p-6 ${e.dark ? "bg-dark text-dark-ink" : ""}`}>
+                <p aria-hidden className={`${e.wordClass} text-6xl leading-none font-extrabold md:text-6xl`}>
                   {e.word}
                 </p>
                 <div>

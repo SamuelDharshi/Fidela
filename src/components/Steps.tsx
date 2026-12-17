@@ -12,7 +12,7 @@ export function Steps() {
     <section aria-labelledby="steps" id="how" className="mx-auto max-w-[84rem] px-4 py-24 sm:px-7 md:py-32">
       <p className="mb-4 font-mono text-xs tracking-[0.14em] text-muted uppercase">{"// How the bond works"}</p>
       <Reveal>
-        <h2 id="steps" className="stretch-title mb-12 max-w-4xl text-5xl leading-[1] font-extrabold tracking-[-0.04em] md:text-7xl">
+        <h2 id="steps" className="mb-12 max-w-4xl text-5xl leading-[1] font-extrabold tracking-[-0.04em] md:text-6xl">
           Honest by design,
           <br />
           never by opinion.
@@ -26,7 +26,7 @@ export function Steps() {
                 <span className="font-pixel text-lg">{step.n}</span>
                 <span>{step.tag}</span>
               </div>
-              <div className="mb-5 h-44 overflow-hidden rounded-[3px] bg-ink">
+              <div className="mb-5 h-44 overflow-hidden rounded-[3px] bg-dark">
                 <Dither variant={step.variant} />
               </div>
               <h3 className="mb-3 text-2xl font-extrabold tracking-tight">{step.title}</h3>

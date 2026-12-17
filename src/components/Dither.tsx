@@ -66,7 +66,7 @@ export function Dither({ variant, tone = "dark", className = "" }: { variant: Va
     const el = canvas.current!;
     const context = el.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const on = tone === "dark" ? [25, 230, 180, 255] : [11, 15, 18, 235];
+    const on = tone === "dark" ? [63, 174, 59, 255] : [63, 174, 59, 170];
     let visible = true;
     let raf = 0;
     let last = 0;

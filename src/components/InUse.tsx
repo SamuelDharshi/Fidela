@@ -4,15 +4,15 @@ const cards = [
   {
     caption: "The bond, in three steps. Plain and fast.",
     body: (
-      <div className="flex h-full flex-col justify-between bg-accent p-4 text-ink">
-        <p className="font-flex text-5xl leading-[0.9] font-black" style={{ fontWeight: 900, fontStretch: "60%" }}>
+      <div className="flex h-full flex-col justify-between bg-accent p-4 text-black">
+        <p className="font-title text-5xl leading-[0.9] font-black">
           BOND
           <br />
           5 CKB
         </p>
-        <ul className="border-t-2 border-ink font-flex text-sm font-extrabold uppercase">
+        <ul className="border-t-2 border-line-strong font-title text-sm font-extrabold uppercase">
           {["Lock it", "Paste the code", "Programme decides", "Back to you"].map((line) => (
-            <li key={line} className="border-b-2 border-ink py-1.5">
+            <li key={line} className="border-b-2 border-line-strong py-1.5">
               {line}
             </li>
           ))}
@@ -23,25 +23,25 @@ const cards = [
   {
     caption: "The receipt code. One line to paste in the report.",
     body: (
-      <div className="flex h-full flex-col justify-between border border-ink p-4">
-        <p className="border-b-2 border-ink pb-2 font-flex text-3xl font-black tracking-tight">RECEIPT</p>
+      <div className="flex h-full flex-col justify-between border border-line-strong p-4">
+        <p className="border-b-2 border-line-strong pb-2 font-title text-3xl font-black tracking-tight">RECEIPT</p>
         <p className="font-mono text-lg font-bold break-all">FDL-7K2Q-9XMA-41</p>
-        <p className="font-serif text-3xl leading-none italic">Paste this in your report.</p>
-        <p className="border-t border-ink pt-2 font-mono text-xs">We never see the bug.</p>
+        <p className="font-title text-3xl leading-none">Paste this in your report.</p>
+        <p className="border-t border-line-strong pt-2 font-mono text-xs">We never see the bug.</p>
       </div>
     ),
   },
   {
     caption: "Good faith. The bond comes back.",
     body: (
-      <div className="relative h-full border border-ink p-5">
-        <div className="flex h-full flex-col justify-between bg-ink p-4 text-paper">
-          <p className="font-flex text-5xl leading-[0.9] font-black" style={{ fontWeight: 800, fontStretch: "80%" }}>
+      <div className="relative h-full border border-line-strong p-5">
+        <div className="flex h-full flex-col justify-between bg-dark p-4 text-dark-ink">
+          <p className="font-title text-5xl leading-[0.9] font-black">
             Back
             <br />
             to you
           </p>
-          <p className="font-serif text-3xl leading-none text-accent italic">Refunded.</p>
+          <p className="font-title text-3xl leading-none text-accent">Refunded.</p>
           <p className="font-mono text-xs">Locked, not spent. 5 CKB.</p>
         </div>
       </div>
@@ -51,9 +51,9 @@ const cards = [
     caption: "The programme inbox. Two buttons, no guessing.",
     body: (
       <div className="h-full bg-accent p-5">
-        <div className="flex h-full flex-col gap-3 bg-ink p-4 text-paper">
+        <div className="flex h-full flex-col gap-3 bg-dark p-4 text-dark-ink">
           <p className="text-2xl font-extrabold">Inbox</p>
-          <p className="font-serif text-3xl leading-none italic">2 waiting</p>
+          <p className="font-title text-3xl leading-none">2 waiting</p>
           <div className="mt-auto space-y-2 font-mono text-xs">
             {[
               ["Good faith", "w-full"],
@@ -73,17 +73,17 @@ const cards = [
   {
     caption: "Junk. The bond goes to a separate fund.",
     body: (
-      <div className="flex h-full flex-col justify-center border border-ink p-0">
+      <div className="flex h-full flex-col justify-center border border-line-strong p-0">
         <div className="bg-accent px-4 pt-4">
-          <div className="bg-ink p-4 text-paper">
-            <p className="font-flex text-4xl leading-[0.9] font-black" style={{ fontWeight: 900, fontStretch: "70%" }}>
+          <div className="bg-dark p-4 text-dark-ink">
+            <p className="font-title text-4xl leading-[0.9] font-black">
               Forfeited
             </p>
-            <p className="mt-2 inline-block bg-accent px-2 font-mono text-sm font-bold text-ink">Junk</p>
+            <p className="mt-2 inline-block bg-accent px-2 font-mono text-sm font-bold text-black">Junk</p>
             <p className="mt-3 font-mono text-xs">To a separate fund. Never the programme.</p>
           </div>
         </div>
-        <p className="p-4 font-serif text-2xl leading-none italic">A reason is always given.</p>
+        <p className="p-4 font-title text-2xl leading-none">A reason is always given.</p>
       </div>
     ),
   },
@@ -95,7 +95,7 @@ export function InUse() {
       <div className="mb-12 grid gap-8 md:grid-cols-[19rem_1fr_20rem]">
         <p className="font-mono text-sm">(04) In use</p>
         <Reveal>
-          <h2 id="in-use" className="stretch-title text-5xl leading-[0.95] font-extrabold tracking-[-0.04em] md:text-7xl">
+          <h2 id="in-use" className="text-4xl leading-[1] font-bold tracking-[-0.02em] md:text-6xl">
             One bond,
             <br />
             five screens

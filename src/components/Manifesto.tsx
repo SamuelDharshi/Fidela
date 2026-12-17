@@ -24,7 +24,7 @@ export function Manifesto() {
         if (!span) return;
         const lit = Math.min(1, Math.max(0, progress * (words.length + 6) - i));
         // Red words stay full strength so they always read clearly.
-        if (!words[i]?.accent) span.style.opacity = String(0.42 + 0.58 * lit);
+        if (!words[i]?.accent) span.style.opacity = String(0.62 + 0.38 * lit);
       });
     };
     const schedule = () => (frame ||= requestAnimationFrame(draw));
@@ -39,19 +39,19 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section aria-labelledby="manifesto" className="bg-ink text-paper">
-      <div className="mx-auto grid max-w-[84rem] gap-8 px-4 py-24 sm:px-7 md:grid-cols-[19rem_1fr] md:py-36">
-        <p id="manifesto" className="font-mono text-sm">
-          (01) Manifesto
+    <section aria-labelledby="manifesto" className="bg-dark text-dark-ink">
+      <div className="mx-auto grid max-w-[84rem] gap-8 px-4 py-20 sm:px-7 md:grid-cols-[19rem_1fr] md:py-28">
+        <p id="manifesto" className="label text-dark-ink/80!">
+          {"// Manifesto"}
         </p>
-        <p ref={block} className="text-[2.1rem] leading-[1.08] font-medium tracking-[-0.035em] md:text-[3.6rem]">
+        <p ref={block} className="max-w-3xl text-[1.35rem] leading-[1.3] font-medium tracking-[-0.015em] md:text-[2rem]">
           {words.map(({ word, accent }, i) => (
             <span
               key={i}
               ref={(node) => {
                 spans.current[i] = node;
               }}
-              className={accent ? "font-serif text-[1.12em] font-normal tracking-normal text-accent italic" : ""}
+              className={accent ? "rounded-[2px] bg-held px-1 text-white" : ""}
             >
               {word}{" "}
             </span>
