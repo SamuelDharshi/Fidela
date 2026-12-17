@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { api, usePoll } from "@/components/api";
 import { readDemo, writeDemo } from "@/components/demo";
-import { Button, Card, ckb, duration, Loading, Notice, PageHead } from "@/components/ui";
+import { Button, ckb, duration, Loading, Notice, programmeName } from "@/components/ui";
 
 interface Page {
   name: string;
@@ -41,18 +41,31 @@ export default function ReporterPage() {
     }
   }
 
+  const rules = [
+    ["Good faith", "You get it back, even if the bug is invalid."],
+    ["Junk", "Made-up, copied, no evidence or spam: it goes to a separate fund, never to the programme."],
+    ["No reply", `Nobody answers within ${window}: it is refunded automatically.`],
+  ];
+
   return (
-    <>
-      <PageHead label="(Reporter) Bond" title={ckb(data.bondAmount)}>
-        <p className="font-mono text-sm">{data.name} asks first-time reporters for a refundable bond</p>
-        <p className="text-xl">Locked, not spent. You pay no fee.</p>
-      </PageHead>
-      <Card>
-        <h2 className="mb-3 text-2xl font-extrabold tracking-tight">What happens to it</h2>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>Reported in good faith: you get it back, even if the bug is invalid.</li>
-          <li>Junk (made-up, copied, no evidence or spam): it goes to a separate fund, never to the programme.</li>
-          <li>No reply within {window}: it is refunded automatically.</li>
+    <div className="mx-auto max-w-xl space-y-8">
+      <header className="fade-up space-y-2">
+        <p className="label">{`// ${programmeName(data.name)} asks for a refundable bond`}</p>
+        <h1 className="font-mono text-[56px] leading-none font-bold tracking-[-0.03em] md:text-[88px]">{ckb(data.bondAmount)}</h1>
+        <p className="text-lg">Locked, not spent. You pay no fee.</p>
+      </header>
+
+      <section aria-labelledby="rules">
+        <h2 id="rules" className="label mb-3">
+          {"// What happens to it"}
+        </h2>
+        <ul className="ledger">
+          {rules.map(([name, text]) => (
+            <li key={name} className="p-4">
+              <p className="text-xl font-bold tracking-[-0.01em]">{name}</p>
+              <p className="text-muted">{text}</p>
+            </li>
+          ))}
         </ul>
         <p className="mt-3 text-sm text-muted">
           The programme alone decides what is junk. Never type bug details into Fidela.{" "}
@@ -60,35 +73,34 @@ export default function ReporterPage() {
             Trust limits
           </Link>
         </p>
-      </Card>
-      <section aria-labelledby="wallet" className="border border-ink">
-        <div className="flex items-center justify-between border-b border-ink px-5 py-3">
-          <h2 id="wallet" className="font-mono text-sm font-bold">
-            Test wallet
-          </h2>
-          <span className="font-mono text-xs">{data.nodesOnline ? "Connected to the payment node" : "Payment node unreachable"}</span>
-        </div>
-        <dl className="grid divide-ink font-mono sm:grid-cols-3 sm:divide-x">
-          <div className="p-5">
-            <dt className="text-xs">Balance</dt>
-            <dd className="text-2xl font-extrabold tabular-nums">{data.nodesOnline ? ckb(data.walletBalance) : "Unknown"}</dd>
+      </section>
+
+      <section aria-labelledby="wallet">
+        <h2 id="wallet" className="label mb-3">
+          {"// Test wallet"}
+        </h2>
+        <dl className="ledger sm:grid-cols-3">
+          <div className="p-4">
+            <dt className="label">Balance</dt>
+            <dd className="font-mono text-xl font-bold tabular-nums">{data.nodesOnline ? ckb(data.walletBalance) : "Unknown"}</dd>
           </div>
-          <div className="p-5">
-            <dt className="text-xs">This bond</dt>
-            <dd className="text-2xl font-extrabold tabular-nums">- {ckb(data.bondAmount)}</dd>
+          <div className="p-4">
+            <dt className="label">This bond</dt>
+            <dd className="font-mono text-xl font-bold tabular-nums">- {ckb(data.bondAmount)}</dd>
           </div>
-          <div className="p-5">
-            <dt className="text-xs">Locked, not spent</dt>
-            <dd className="text-2xl font-extrabold tabular-nums">{data.nodesOnline ? ckb(Math.max(0, data.walletBalance - data.bondAmount)) : "Unknown"}</dd>
+          <div className="p-4">
+            <dt className="label">Left after</dt>
+            <dd className="font-mono text-xl font-bold tabular-nums">{data.nodesOnline ? ckb(Math.max(0, data.walletBalance - data.bondAmount)) : "Unknown"}</dd>
           </div>
         </dl>
-        <p className="border-t border-ink px-5 py-3 text-sm">Test money only.</p>
+        <p className="mt-3 text-sm text-muted">Test money only. {data.nodesOnline ? "Balance read from the payment node." : "The payment node is unreachable."}</p>
       </section>
+
       {data.unavailable && <Notice tone="warn">{data.unavailable}</Notice>}
       {failure && failure !== data.unavailable && <Notice tone="bad">{failure}</Notice>}
-      <Button className="w-full sm:w-auto" disabled={busy || data.unavailable !== null} onClick={lock}>
+      <Button className="w-full" disabled={busy || data.unavailable !== null} onClick={lock}>
         {busy ? "Locking…" : "Lock bond"}
       </Button>
-    </>
+    </div>
   );
 }

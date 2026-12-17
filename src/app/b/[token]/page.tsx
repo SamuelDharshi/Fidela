@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePoll } from "@/components/api";
 import { readDemo, writeDemo } from "@/components/demo";
-import { buttonClass, Card, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice } from "@/components/ui";
+import { Halftone, type RingState } from "@/components/Halftone";
+import { buttonClass, ckb, CopyButton, Countdown, Loading, NodeOffline, Notice, StatusPill, programmeName } from "@/components/ui";
 
 interface Bond {
   programme: { name: string; slug: string; isDemo: boolean };
@@ -50,9 +51,36 @@ function headline(bond: Bond): { tone: "info" | "safe" | "warn" | "bad"; title: 
   }
 }
 
+const RING: Record<string, RingState> = {
+  CREATED: "gather",
+  LOCKING: "gather",
+  HELD: "held",
+  REFUNDING: "refunded",
+  REFUNDED: "refunded",
+  FORFEITING: "forfeited",
+  FORFEITED: "forfeited",
+  FAILED: "idle",
+};
+
+/** The share of the hold that is left, from the server's clock and the programme's window. */
+function useShareLeft(bond: Bond | undefined, windowSeconds: number | undefined) {
+  const start = useRef(0);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    start.current = Date.now();
+    const timer = setInterval(() => tick((n) => n + 1), 1000);
+    return () => clearInterval(timer);
+  }, [bond?.serverTime]);
+  if (!bond || bond.state !== "HELD" || !bond.deadlineAt || !windowSeconds) return 1;
+  const left = bond.deadlineAt - bond.serverTime - (Date.now() - start.current);
+  return Math.min(1, Math.max(0, left / (windowSeconds * 1000)));
+}
+
 export default function BondPage() {
   const { token } = useParams<{ token: string }>();
   const { data: bond, error } = usePoll<Bond>(`/api/b/${token}`, 1500);
+  const { data: programme } = usePoll<{ windowSeconds: number }>(bond ? `/api/p/${bond.programme.slug}` : null, 30_000);
+  const share = useShareLeft(bond, programme?.windowSeconds);
   const finished = bond !== undefined && ["REFUNDED", "FORFEITED", "FAILED"].includes(bond.state);
   useEffect(() => {
     const demo = readDemo();
@@ -60,33 +88,47 @@ export default function BondPage() {
   }, [finished, token]);
   if (!bond) return error ? <Notice tone="bad">{error.message}</Notice> : <Loading />;
   const status = headline(bond);
+  // With the node unreachable the ring goes still and grey: we only show what it last confirmed.
+  const ring: RingState = bond.nodesOnline ? (RING[bond.state] ?? "idle") : "idle";
 
   return (
-    <>
+    <div className="mx-auto max-w-xl space-y-6">
       {error && <Notice tone="bad">{error.message}</Notice>}
       {!bond.nodesOnline && <NodeOffline />}
-      <Notice tone={status.tone}>
-        <h1 className="text-5xl leading-none font-extrabold tracking-[-0.04em] md:text-7xl">{status.title}</h1>
-        <p className="mt-3 text-xl">{status.text}</p>
-        {bond.state === "HELD" && bond.deadlineAt && (
-          <p className="mt-2 font-semibold">
-            Automatic refund in <Countdown deadlineAt={bond.deadlineAt} serverTime={bond.serverTime} />
-          </p>
-        )}
-      </Notice>
 
-      {bond.receiptCode && !finished && (
-        <Card>
-          <h2 className="mb-3 text-2xl font-extrabold tracking-tight">Your receipt code</h2>
-          <p className="mb-3 bg-ink p-3 font-mono text-xl font-bold break-all text-paper">{bond.receiptCode}</p>
-          <CopyButton value={bond.receiptCode} label="Copy receipt code" />
-          {bond.state === "HELD" && (
-            <p className="mt-3 text-muted">
-              Paste it into {bond.programme.name}&apos;s own private report, next to your bug details. Keep this page&apos;s
-              link private: it is how you come back.
+      <section aria-label="Bond status" className="fade-up overflow-hidden rounded-[3px] bg-dark text-dark-ink">
+        <div className="flex items-center justify-between px-5 pt-5">
+          <span className="label text-dark-ink/70">{"// Bond status"}</span>
+          <StatusPill state={bond.state} />
+        </div>
+        <Halftone variant="ring" state={ring} progress={share} className="mx-auto my-2 aspect-square w-full max-w-sm" />
+        <div aria-live="polite" className="px-5 pb-6">
+          <h1 className="text-[34px] leading-[1.05] font-bold tracking-[-0.02em] md:text-[48px]">{status.title}</h1>
+          <p className="mt-2 text-dark-ink/85">{status.text}</p>
+          {bond.state === "HELD" && bond.deadlineAt && (
+            <p className="mt-4 font-mono text-sm">
+              Automatic refund in <Countdown deadlineAt={bond.deadlineAt} serverTime={bond.serverTime} />
             </p>
           )}
-        </Card>
+        </div>
+      </section>
+
+      {bond.receiptCode && !finished && (
+        <section aria-labelledby="receipt">
+          <h2 id="receipt" className="label mb-3">
+            {"// Your receipt code"}
+          </h2>
+          <p className="rounded-[3px] border border-line-strong bg-surface p-4 font-mono text-lg font-bold break-all md:text-2xl">{bond.receiptCode}</p>
+          <div className="mt-3">
+            <CopyButton value={bond.receiptCode} label="Copy receipt code" />
+          </div>
+          {bond.state === "HELD" && (
+            <p className="mt-3 text-muted">
+              Paste it into {programmeName(bond.programme.name)}&apos;s own private report, next to your bug details. Keep this page&apos;s link private: it is how
+              you come back.
+            </p>
+          )}
+        </section>
       )}
 
       {bond.state === "FAILED" && (
@@ -95,17 +137,17 @@ export default function BondPage() {
         </Link>
       )}
 
-      <details className=" border border-ink p-4">
-        <summary className="min-h-8 cursor-pointer font-semibold">Technical details</summary>
+      <details className="rounded-[3px] border border-line bg-surface p-4">
+        <summary className="min-h-8 cursor-pointer font-bold">Technical details</summary>
         <dl className="mt-2 space-y-2 text-sm">
-          <dt className="font-semibold">Payment hash</dt>
+          <dt className="label">Payment hash</dt>
           <dd className="font-mono break-all">{bond.paymentHash}</dd>
-          <dt className="font-semibold">State</dt>
+          <dt className="label">State</dt>
           <dd className="font-mono">{bond.state}</dd>
-          <dt className="font-semibold">How the hold works</dt>
+          <dt className="label">How the hold works</dt>
           <dd>A Fiber hold invoice: the payment is held in a payment channel until it is cancelled or settled.</dd>
         </dl>
       </details>
-    </>
+    </div>
   );
 }
