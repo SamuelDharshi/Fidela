@@ -15,8 +15,8 @@ export function Band() {
     return () => window.removeEventListener("scroll", move);
   }, []);
   return (
-    <div aria-hidden className="overflow-hidden border-y border-ink bg-accent py-3">
-      <p ref={line} className="font-title text-4xl font-extrabold whitespace-nowrap md:text-6xl">
+    <div aria-hidden className="overflow-hidden border-y border-ink bg-accent py-2">
+      <p ref={line} className="font-flex text-5xl font-black whitespace-nowrap md:text-7xl" style={{ fontWeight: 900, fontStretch: "125%" }}>
         {words}
       </p>
     </div>

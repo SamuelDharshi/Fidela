@@ -6,6 +6,7 @@ const buttonStyles = {
   primary: "bg-ink text-paper hover:bg-accent hover:text-ink",
   plain: "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
   danger: "bg-bad text-white hover:bg-ink",
+  light: "bg-paper text-ink hover:bg-accent",
 };
 
 export const buttonClass = (kind: keyof typeof buttonStyles = "primary") =>

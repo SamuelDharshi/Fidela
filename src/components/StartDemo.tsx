@@ -5,13 +5,15 @@ import { useState } from "react";
 import { startDemo } from "./demo";
 import { Button, Notice } from "./ui";
 
-export function StartDemo({ label = "Try the demo" }: { label?: string }) {
+export function StartDemo({ label = "Try the demo", kind }: { label?: string; kind?: "primary" | "light" }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
     <div className="space-y-3">
       <Button
+        kind={kind}
+        className="min-w-44"
         disabled={busy}
         onClick={async () => {
           setBusy(true);
