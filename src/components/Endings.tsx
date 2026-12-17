@@ -1,12 +1,8 @@
-import { Dither } from "./Dither";
 import { Reveal } from "./Reveal";
 
 const endings = [
   {
     word: "Refund",
-    art: "rings" as const,
-    code: "E/01",
-    caption: "The ring opens. The bond flows back.",
     wordClass: "font-title text-accent endings-stretch",
     name: "Good faith",
     text: "The programme says the report was honest. The bond goes back, even if the bug is invalid.",
@@ -15,9 +11,6 @@ const endings = [
   },
   {
     word: "Forfeit",
-    art: "bits" as const,
-    code: "E/02",
-    caption: "The bond scatters to a separate fund.",
     wordClass: "font-title",
     name: "Junk",
     text: "The programme marks it junk and picks a reason. The bond goes to a separate fund, never to the programme.",
@@ -26,9 +19,6 @@ const endings = [
   },
   {
     word: "Silence",
-    art: "waves" as const,
-    code: "E/03",
-    caption: "Time runs out. It refunds on its own.",
     wordClass: "font-mono font-extrabold",
     name: "No reply",
     text: "Nobody answers in 48 hours. The bond comes back by itself, so the reporter is never stuck.",
@@ -58,13 +48,6 @@ export function Endings() {
                 <p aria-hidden className={`${e.wordClass} text-6xl leading-none font-extrabold md:text-6xl`}>
                   {e.word}
                 </p>
-                <div className="my-6 flex min-h-48 flex-1 flex-col">
-                  <div aria-hidden className="relative flex-1 overflow-hidden border border-current/25">
-                    <Dither variant={e.art} tone={e.dark ? "dark" : "light"} />
-                    <span className="absolute top-2 left-3 font-pixel text-3xl leading-none">{e.code}</span>
-                  </div>
-                  <p className="mt-2 font-mono text-xs opacity-80">{e.caption}</p>
-                </div>
                 <div>
                   <h3 className="mb-3 text-3xl font-extrabold">{e.name}</h3>
                   <p className="max-w-[22rem] border-b border-current pb-5 text-lg opacity-90">{e.text}</p>
