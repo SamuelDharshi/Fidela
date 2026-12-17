@@ -79,7 +79,7 @@ test("a judge can see all three endings alone", async ({ page }) => {
   await guide(page).getByRole("link", { name: /public numbers/ }).click();
   await expect(page.getByText("Not enough data")).toBeVisible();
   await checkScreen(page, "10-stats");
-  await page.getByRole("link", { name: "How it works" }).click();
+  await page.getByRole("link", { name: /^(How it works|Read the docs)$/ }).first().click();
   await expect(page.getByRole("heading", { name: "What you have to trust" })).toBeVisible();
   await checkScreen(page, "11-how-it-works");
 });
