@@ -7,7 +7,7 @@ async function checkScreen(page: Page, name: string) {
   expect.soft(violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.target}`)).toEqual([]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect.soft(overflow, `${name} scrolls sideways`).toBeLessThanOrEqual(0);
-  await page.screenshot({ path: `docs/screenshots/${test.info().project.name}-${name}.png`, fullPage: true });
+  await page.screenshot({ path: `test-results/screens/${test.info().project.name}-${name}.png`, fullPage: true });
 }
 
 const main = (page: Page) => page.getByRole("main");

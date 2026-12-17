@@ -123,7 +123,7 @@ export function Halftone(props: Props) {
         } else if (state === "forfeited") {
           // The ring breaks apart and the dots scatter.
           const phase = (t * 0.22 + a * 0.2) % 1.6;
-          const spread = Math.min(1, phase) * (30 + 120 * b);
+          const spread = Math.min(1, phase) * (8 + 36 * b);
           x = rx + Math.cos(angle + (b - 0.5)) * spread;
           y = ry + Math.sin(angle + (b - 0.5)) * spread;
           color = COLORS.red;
