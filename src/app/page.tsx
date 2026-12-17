@@ -2,7 +2,6 @@ import { About } from "@/components/About";
 import { Dither } from "@/components/Dither";
 import { Endings } from "@/components/Endings";
 import { InUse } from "@/components/InUse";
-import { Proof } from "@/components/Proof";
 import { Manifesto } from "@/components/Manifesto";
 import { Rules } from "@/components/Rules";
 import { StartDemo } from "@/components/StartDemo";
@@ -48,7 +47,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Proof />
       <Steps />
       <Manifesto />
       <Endings />
