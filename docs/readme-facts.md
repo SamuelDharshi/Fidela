@@ -30,8 +30,10 @@ Playwright. Two `fnn` v0.10.1 nodes on CKB testnet. Docker Compose with Caddy fo
 **Architecture in one line:** the web app only records intent; one worker, the only thing with node
 access, moves money by reading node state first. See `docs/architecture.md`.
 
-**Not claimed:** anything under "Not yet proven" in `docs/limits.md`. The 161-minute early release
-had not been confirmed on testnet when this was written.
+**Not claimed:** anything under "Not yet proven" in `docs/limits.md`. The live test of the
+161-minute early release did NOT show a release: at 16.8 hours into a 16-hour limit the bond was
+still held (invoice Received, payment Inflight, channel open, 5 CKB held). Do not say the node
+releases held bonds by itself.
 
 **Submission checklist (yours to do)**
 - [ ] Project details on CKBoost, in your own words

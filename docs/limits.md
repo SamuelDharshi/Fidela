@@ -38,9 +38,15 @@
 
 ## Not yet proven
 
-- **The node releasing a held bond about 161 minutes before its limit** is read from the v0.10.1
-  source and covered by tests with stand-in nodes. The live check (`scripts/long-hold.ts`) is
-  due around 13:05 IST on 17 December 2026. Until it is run, treat it as unconfirmed.
+- **The node releasing a held bond about 161 minutes before its limit: NOT observed.** The live
+  test (`scripts/long-hold.ts`) locked 5 CKB on 16 December 2026 at 18:15 UTC with a 16-hour
+  limit. It should have been released at about 07:34 UTC on 17 December (13:05 IST). At
+  11:05 UTC (16.8 hours in, 49 minutes past the 16-hour limit) the nodes still said: invoice
+  `Received`, reporter payment `Inflight`, channel `ChannelReady` (not closed), 5 CKB held. So the
+  claim read from the v0.10.1 source is **not confirmed and may be wrong for this setup**. Do not
+  rely on a node releasing a held bond by itself. The worker's own 48-hour refund (cancelling the
+  invoice) is what returns the money, and it is proven. Open question: why the payment was still
+  held past its own limit; the next step is to keep watching it and read the node logs.
 - If the fund node is offline at that moment, the reporter node may force-close the channel.
 - Honest reporters' willingness to post a bond is untested. See the PRD's plan to ask three and
   publish refusals.

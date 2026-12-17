@@ -43,8 +43,8 @@ is disclosed to users. 100 CKB on each side is reserved while the channel is ope
 
 - `final_expiry_delta`: milliseconds, 16 hours to 14 days. `expiry`: seconds.
 - Once an invoice is `Received`, its `expiry` no longer releases the payment.
-- The fund node removes a held payment about 161 minutes (160 + one check interval)
-  before the payment's own limit: about 49h20m after locking with a 52h limit.
+- Source reading says the fund node removes a held payment about 161 minutes (160 + one check interval)
+  before the payment's own limit, but a live test did not confirm this (see docs/limits.md).
 - The invoice may still read `Received` after that release, so the reporter node's
   payment status must be checked too.
 - If the fund node is offline at that moment, the reporter node force-closes the channel.
