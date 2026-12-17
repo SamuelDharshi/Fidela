@@ -1,37 +1,52 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f7f6;
-  --color-ink: #0b0f12;
-  --color-muted: #3d484e;
-  --color-line: #0b0f1233;
-  --color-accent: #19e6b4;
-  --color-teal: #00755d;
-  --color-safe: #00664f;
-  --color-safe-soft: #dcf3ec;
-  --color-warn: #6e4400;
-  --color-warn-soft: #f6e7c4;
-  --color-bad: #a3200f;
-  --color-bad-soft: #f8ded5;
+  --color-bg: #07090a;
+  --color-bg-2: #0d1112;
+  --color-surface: #0f1415;
+  --color-line: #1f292b;
+  --color-line-strong: #3d4b4e;
+  --color-ink: #f0f4f0;
+  --color-muted: #a3b2a6;
+  --color-dark: #152416;
+  --color-dark-ink: #f0f4f0;
+  --color-held: #1d761c;
+  --color-refunded: #00643d;
+  --color-forfeited: #c51d24;
+
+  /* Older names, mapped onto the new palette so unfinished screens still read well. */
+  --color-paper: #07090a;
+  --color-accent: #4cc04a;
+  --color-forest: #152416;
+  --color-moss: #0d1112;
+  --color-teal: #7fd69a;
+  --color-safe: #5fd07a;
+  --color-safe-soft: #12301f;
+  --color-warn: #f0c36a;
+  --color-warn-soft: #33290f;
+  --color-bad: #ff7a7e;
+  --color-bad-soft: #3a1416;
 }
 
 @theme inline {
-  --font-serif: var(--f-serif), Georgia, serif;
-  --font-flex: var(--f-flex), "Arial Narrow", sans-serif;
+  --font-hero: var(--f-hero), "Arial Narrow", sans-serif;
   --font-title: var(--f-title), "Arial Narrow", sans-serif;
   --font-pixel: var(--f-pixel), ui-monospace, monospace;
   --font-sans: var(--f-mono), ui-monospace, Consolas, monospace;
   --font-mono: var(--f-mono), ui-monospace, Consolas, monospace;
+  --radius-ledger: 3px;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-bg);
   color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 h1,
@@ -43,7 +58,7 @@ h3 {
 
 :focus-visible {
   outline: 3px solid var(--color-ink);
-  box-shadow: 0 0 0 6px var(--color-accent);
+  outline-offset: 2px;
   outline-offset: 2px;
 }
 
@@ -98,25 +113,6 @@ h3 {
 /* Scroll-linked motion (only where the browser supports it, and never when motion is reduced). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* A red bar across the top that fills as you scroll down the page. */
-    .scroll-progress {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 50;
-      height: 4px;
-      background: var(--color-accent);
-      transform-origin: 0 50%;
-      animation: grow linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes grow {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
     /* Big titles start light and narrow and fill out as they enter. */
     .stretch-title {
       animation: fill-out linear both;
@@ -162,13 +158,58 @@ h3 {
     }
   }
 }
-.scroll-progress {
-  pointer-events: none;
+
+/* Pitch deck: each slide slides in, and its content fades up one piece at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  .deck-from-right {
+    animation: slide-from-right 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .deck-from-left {
+    animation: slide-from-left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .deck-slide .step {
+    opacity: 0;
+    animation: step-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 130ms + 200ms);
+  }
+  .deck-slide .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw-line 0.9s ease forwards;
+    animation-delay: calc(var(--i, 0) * 180ms + 500ms);
+  }
+  @keyframes slide-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(8%);
+    }
+  }
+  @keyframes slide-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-8%);
+    }
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes draw-line {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 }
 
 /* Fine horizontal lines behind grids of cards. */
 .scan {
-  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #0b0f120d 3px 4px);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff0b 3px 4px);
 }
 
 /* Elements marked .rise slide up as they enter the screen, where the browser supports it. */
@@ -196,5 +237,109 @@ h3 {
   .lift:hover {
     transition: none;
     transform: none;
+  }
+}
+
+/* Ledger: cells joined by 1px lines, with faint scan lines inside. */
+.ledger {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ledger > * {
+  background-color: var(--color-surface);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff06 3px 4px);
+}
+/* Small caps label used for navigation and field names. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.4s ease both;
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* Scroll-driven motion. Each part is skipped when motion is reduced or the browser can't do it. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: 3px;
+  background: var(--color-held);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
+    /* The hero ring drifts up and fades while the headline scrolls away. */
+    .hero-art {
+      animation: hero-art linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90svh;
+    }
+    @keyframes hero-art {
+      to {
+        transform: translateY(-14%) scale(1.12);
+        opacity: 0.15;
+      }
+    }
+    .hero-copy {
+      animation: hero-copy linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 70svh;
+    }
+    @keyframes hero-copy {
+      to {
+        transform: translateY(-40px);
+        opacity: 0.2;
+      }
+    }
+    /* Headings grow into place as they enter. */
+    .grow-in {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    @keyframes grow-in {
+      from {
+        letter-spacing: 0.04em;
+        opacity: 0.2;
+      }
+    }
+  }
+}
+/* The drawings in the three steps shimmer once they are in view. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-in] .twinkle {
+    animation: twinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.25;
+    }
   }
 }
