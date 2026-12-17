@@ -12,6 +12,12 @@
 </p>
 
 <p align="center">
+  <a href="https://noble-physical-photographer-rankings.trycloudflare.com"><strong>Try it live</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/wiZfqPjkV9o"><strong>Watch the video</strong></a> &nbsp;·&nbsp;
+  <a href="https://noble-physical-photographer-rankings.trycloudflare.com/stats"><strong>Live status for judges</strong></a>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/desktop-01-hero.png" alt="The Fidela landing page: black page, big heading 'Honesty pays back' over an animated green dotted texture" width="900">
 </p>
 
@@ -285,6 +291,10 @@ the API and the node (`Hash mismatch`).
 ## 6. How to use it
 
 ### 6.1 As a judge or a visitor (about 5 minutes, nothing to install)
+
+Live site: https://noble-physical-photographer-rankings.trycloudflare.com  
+Video walkthrough: https://youtu.be/wiZfqPjkV9o  
+Live status page (node health, bonds, what the node reported): https://noble-physical-photographer-rankings.trycloudflare.com/stats
 
 You need no account, wallet or money. You play **both sides**: the reporter who locks a bond and the
 programme that decides.

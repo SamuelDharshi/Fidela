@@ -1,6 +1,8 @@
 # Test Fidela in 5 minutes
 
-Open the live link. You need nothing else: no account, wallet or money.
+Open the live link: https://noble-physical-photographer-rankings.trycloudflare.com
+Video walkthrough: https://youtu.be/wiZfqPjkV9o
+You need nothing else: no account, wallet or money.
 
 1. Click **Get started**. This makes a programme for you. Its secret keys stay in your browser.
 2. Follow the three endings listed on the next page, using the links there and the header.
