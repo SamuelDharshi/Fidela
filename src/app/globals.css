@@ -1,16 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f7f6f2;
-  --color-ink: #17211d;
-  --color-muted: #4d5a54;
-  --color-line: #d9d6cc;
-  --color-safe: #17603f;
-  --color-safe-soft: #e5f1ea;
-  --color-warn: #7a4b00;
-  --color-warn-soft: #fcefd5;
-  --color-bad: #9b2c20;
-  --color-bad-soft: #fbe9e6;
+  --color-paper: #efebe3;
+  --color-ink: #0e0e0e;
+  --color-muted: #4a4742;
+  --color-line: #0e0e0e33;
+  --color-accent: #ff4a1c;
+  --color-safe: #14573a;
+  --color-safe-soft: #dfeadf;
+  --color-warn: #6e4400;
+  --color-warn-soft: #f6e7c4;
+  --color-bad: #93260f;
+  --color-bad-soft: #f8ded5;
+}
+
+@theme inline {
+  --font-serif: var(--f-serif), Georgia, serif;
+  --font-title: var(--f-title), "Arial Narrow", sans-serif;
+  --font-sans: var(--f-sub), system-ui, sans-serif;
+  --font-mono: var(--f-mono), ui-monospace, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -18,7 +31,79 @@ body {
   color: var(--color-ink);
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  text-wrap: balance;
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-safe);
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Cards lift and square up on hover or focus. */
+.lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translate(-4px, -4px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 var(--color-ink);
+}
+
+/* Elements marked .rise slide up as they enter the screen, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(40px);
+    }
+  }
+}
+
+/* The 3D block on the landing page. */
+.scene {
+  --size: min(60vw, 300px);
+  width: var(--size);
+  height: var(--size);
+  perspective: 1100px;
+}
+.cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border: 2px solid var(--color-ink);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise {
+    animation: none;
+  }
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
 }
