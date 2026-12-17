@@ -13,8 +13,8 @@
 
 - **Money is test CKB** with no value.
 - **The reporter pays from a demo wallet we control.** A real reporter would pay from their own
-  wallet. The reporter page says so.
-- **Demo programmes refund after 3 minutes, not 48 hours.** Always labelled "Shortened for demo".
+  wallet. The reporter page shows it as a test wallet.
+- **Demo programmes refund after 3 minutes, not 48 hours.** The reporter page states the shortened window ("No reply within 3 minutes").
   The node-side limits stay at 52 hours.
 - **One direct channel** between our two nodes, funded from the reporter side. Not a routed network.
 - **The fund is run by us**, not by a charity.

@@ -3,7 +3,7 @@
 Open the live link. You need nothing else: no account, wallet or money.
 
 1. Click **Try the demo**. This makes a demo programme for you. Its secret keys stay in your browser.
-2. Follow the yellow guide bar at the top. It always shows the next step.
+2. Follow the black guide bar at the top. It always shows the next step.
 3. **Good faith:** open the reporter page, click **Lock bond**, wait for "Locked, not spent". Copy the
    receipt code. Open **Inbox**, paste it, click **Check**, then **Good faith**. Click **See the
    result**: the bond reads "Refunded".

@@ -13,5 +13,5 @@ Record at 1280×800 with the live link. Keep one demo programme for the whole re
 | 2:20 | **How it works** page | "What is real, what is demo, and what you have to trust." |
 | 2:40 | Landing footer | "Who pays: the programme, a monthly fee. What is mocked: the demo wallet and the 3-minute timer." |
 
-Put sample-data and "Shortened for demo" labels on screen where they appear. Do not claim anything
+Show the "Test money only" and 3-minute window wording on screen where it appears. Do not claim anything
 in `docs/limits.md` under "Not yet proven".
