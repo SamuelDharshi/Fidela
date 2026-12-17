@@ -77,7 +77,7 @@ export default function ReporterPage() {
 
       <section aria-labelledby="wallet">
         <h2 id="wallet" className="label mb-3">
-          {"// Test wallet"}
+          {"// Wallet"}
         </h2>
         <dl className="ledger sm:grid-cols-3">
           <div className="p-4">

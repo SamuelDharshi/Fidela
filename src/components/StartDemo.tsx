@@ -20,7 +20,7 @@ export function StartDemo({ label = "Get started", kind }: { label?: string; kin
           setError("");
           try {
             await startDemo();
-            router.push("/demo");
+            router.push("/start");
           } catch (e) {
             setError((e as Error).message);
           }

@@ -73,6 +73,6 @@ await waitState(third.token, "REFUNDED", 240);
 
 writeFileSync(
   "docs/evidence-api.md",
-  `# Phase 2 evidence\n\nOutput of \`npm run api-demo\`: real web app, worker and CKB testnet nodes.\n\n\`\`\`text\n${lines.join("\n")}\n\`\`\`\n`,
+  `# Phase 2 evidence\n\nOutput of \`npm run api-check\`: real web app, worker and CKB testnet nodes.\n\n\`\`\`text\n${lines.join("\n")}\n\`\`\`\n`,
 );
 log("\nALL THREE ENDINGS PASSED");

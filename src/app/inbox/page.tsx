@@ -124,7 +124,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
       </form>
       <p className="mt-4">
         Just looking?{" "}
-        <Link href="/demo" className="underline">
+        <Link href="/start" className="underline">
           Get started
         </Link>
       </p>

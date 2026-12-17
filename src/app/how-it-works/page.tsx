@@ -21,7 +21,7 @@ const sections: [string, string[]][] = [
     ],
   ],
   [
-    "What is for testing",
+    "Good to know",
     [
       "Test money only. It has no value.",
       "The reporter pays from a test wallet that Fidela controls, not from their own wallet.",

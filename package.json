@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "prove": "tsx scripts/prove.ts",
     "create-programme": "tsx scripts/create-programme.ts",
-    "api-demo": "tsx scripts/api-demo.ts",
+    "api-check": "tsx scripts/api-demo.ts",
     "test:e2e": "playwright test",
     "check:offline": "tsx scripts/offline-check.ts"
   },
