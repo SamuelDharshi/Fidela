@@ -41,7 +41,7 @@ export function Block() {
     <section ref={section} aria-labelledby="endings" className="bg-ink text-paper motion-safe:h-[320vh]">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 px-4 py-20 motion-safe:sticky motion-safe:top-0 motion-safe:h-screen md:flex-row md:justify-between">
         <div className="md:w-1/2">
-          <p className="mb-3 font-mono text-sm">(01) One bond</p>
+          <p className="mb-3 font-mono text-sm">(02) One bond</p>
           <h2 id="endings" className="text-5xl font-extrabold tracking-tight md:text-7xl">
             Three endings.
           </h2>
