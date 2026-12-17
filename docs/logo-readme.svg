@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fidela">
-  <rect width="96" height="96" rx="12" fill="#19e6b4"/>
+  <rect width="96" height="96" rx="12" fill="#1d761c"/>
   <g transform="translate(16 16)">
-    <path fill="#0b0f12" d="M4 4h56v18H50V14H14v36h36v-8h10v18H4z"/>
-    <path fill="#0b0f12" d="M24 24h36v16H24z"/>
+    <path fill="#f0f4f0" d="M4 4h56v18H50V14H14v36h36v-8h10v18H4z"/>
+    <path fill="#f0f4f0" d="M24 24h36v16H24z"/>
   </g>
 </svg>
