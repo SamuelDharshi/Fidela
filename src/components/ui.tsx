@@ -3,24 +3,24 @@
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useState } from "react";
 
 const buttonStyles = {
-  primary: "bg-safe text-white hover:bg-ink",
-  plain: "border border-ink/40 bg-white text-ink hover:border-ink",
+  primary: "bg-ink text-paper hover:bg-accent hover:text-ink",
+  plain: "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
   danger: "bg-bad text-white hover:bg-ink",
 };
 
 export const buttonClass = (kind: keyof typeof buttonStyles = "primary") =>
-  `inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
+  `inline-flex min-h-11 touch-manipulation items-center justify-center rounded-sm px-5 py-2 font-mono text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[kind]}`;
 
 export function Button({ kind, className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: keyof typeof buttonStyles }) {
   return <button type="button" className={`${buttonClass(kind)} ${className}`} {...props} />;
 }
 
 export const Card = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <section className={`rounded-xl border border-line bg-white p-5 sm:p-6 ${className}`}>{children}</section>
+  <section className={`rounded-sm border border-ink bg-white/50 p-5 sm:p-6 ${className}`}>{children}</section>
 );
 
 const tones = {
-  info: "border-line bg-white",
+  info: "border-ink bg-white/50",
   safe: "border-safe/40 bg-safe-soft text-safe",
   warn: "border-warn/40 bg-warn-soft text-warn",
   bad: "border-bad/40 bg-bad-soft text-bad",
@@ -28,7 +28,7 @@ const tones = {
 
 /** Errors are announced to screen readers at once; everything else politely. */
 export const Notice = ({ tone = "info", children }: { tone?: keyof typeof tones; children: ReactNode }) => (
-  <div role={tone === "bad" ? "alert" : "status"} className={`rounded-lg border p-3 ${tones[tone]}`}>
+  <div role={tone === "bad" ? "alert" : "status"} className={`rounded-sm border p-4 ${tones[tone]}`}>
     {children}
   </div>
 );
