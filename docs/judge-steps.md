@@ -1,6 +1,6 @@
 # Test Fidela in 5 minutes
 
-Open the live link: https://noble-physical-photographer-rankings.trycloudflare.com
+Open the live link: https://supported-quality-researchers-wrap.trycloudflare.com
 Video walkthrough: https://youtu.be/wiZfqPjkV9o
 You need nothing else: no account, wallet or money.
 
