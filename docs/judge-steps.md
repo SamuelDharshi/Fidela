@@ -1,6 +1,7 @@
 # Test Fidela in 5 minutes
 
-Open the live link: https://supported-quality-researchers-wrap.trycloudflare.com
+Open the live link: https://irrevocable-darell-martyrly.ngrok-free.dev
+If the link first shows an ngrok warning page, press **Visit Site**.
 Video walkthrough: https://youtu.be/wiZfqPjkV9o
 You need nothing else: no account, wallet or money.
 

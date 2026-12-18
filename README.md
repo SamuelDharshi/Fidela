@@ -12,9 +12,9 @@
 </p>
 
 <p align="center">
-  <a href="https://supported-quality-researchers-wrap.trycloudflare.com"><strong>Try it live</strong></a> &nbsp;·&nbsp;
+  <a href="https://irrevocable-darell-martyrly.ngrok-free.dev"><strong>Try it live</strong></a> &nbsp;·&nbsp;
   <a href="https://youtu.be/wiZfqPjkV9o"><strong>Watch the video</strong></a> &nbsp;·&nbsp;
-  <a href="https://supported-quality-researchers-wrap.trycloudflare.com/stats"><strong>Live status for judges</strong></a>
+  <a href="https://irrevocable-darell-martyrly.ngrok-free.dev/stats"><strong>Live status for judges</strong></a>
 </p>
 
 <p align="center">
@@ -292,9 +292,11 @@ the API and the node (`Hash mismatch`).
 
 ### 6.1 As a judge or a visitor (about 5 minutes, nothing to install)
 
-Live site: https://supported-quality-researchers-wrap.trycloudflare.com  
+If the link first shows an ngrok warning page, press **Visit Site**.
+
+Live site: https://irrevocable-darell-martyrly.ngrok-free.dev  
 Video walkthrough: https://youtu.be/wiZfqPjkV9o  
-Live status page (node health, bonds, what the node reported): https://supported-quality-researchers-wrap.trycloudflare.com/stats
+Live status page (node health, bonds, what the node reported): https://irrevocable-darell-martyrly.ngrok-free.dev/stats
 
 You need no account, wallet or money. You play **both sides**: the reporter who locks a bond and the
 programme that decides.
